@@ -12,3 +12,5 @@ Com ela você pode:
 
 Os esboços de cada pessoa ficam no navegador dela e no Google Drive dela. Este site não guarda nenhum conteúdo.
 Veja a [política de privacidade](privacidade.html).
+
+Veja as [novidades de cada versão](novidades.html) e o guia [Como usar](ajuda.html).

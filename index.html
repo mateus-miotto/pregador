@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#2a251f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Esboços">
 <title>Esboço de Ministração</title>
 <script>
 /* =====================================================================
@@ -305,6 +312,7 @@ body.read .paper{padding:48px 64px 56px}
 .sb-body .search{margin:8px 0}
 .sb-body .sub{display:block;font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin:10px 2px 6px}
 .sb-body .sub:first-child{margin-top:2px}
+.sb-foot a{color:var(--muted)}
 .sb-foot{margin-top:auto;padding:12px 6px 4px;font-size:11.5px;color:var(--muted);font-weight:300;text-align:center}
 .fonts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .font-opt{display:flex;align-items:center;gap:6px;background:var(--field);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:13px;text-align:left;color:var(--ink);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
@@ -369,6 +377,13 @@ body.dark .ed [style*="background-color"],body.dark .ed mark{color:#2a251f}
 body.dark .paper{box-shadow:none}
 body.dark .ed [style*="color: rgb(0, 0, 0)"],body.dark .ed font[color="#000000"],body.dark .fmtbar [data-cmd=black] span{color:var(--ink)!important}
 body.dark .modal{background:rgba(0,0,0,.6)}
+
+/* Aviso de nova versão e botão de tela ligada */
+.upd{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:70;display:flex;align-items:center;gap:12px;background:var(--top-bg);color:var(--top-ink);
+  padding:10px 12px 10px 16px;border-radius:24px;box-shadow:0 8px 24px rgba(0,0,0,.25);font-size:14px;white-space:nowrap}
+.upd[hidden]{display:none!important}
+.upd button{background:var(--gold);color:#fff;border:0;border-radius:16px;padding:6px 14px;font-weight:600}
+#wakeBtn.on{background:var(--gold);color:#fff;border-color:var(--gold)}
 
 /* ---------- Responsivo ---------- */
 @media (max-width:1180px){
@@ -437,6 +452,8 @@ body.dark .modal{background:rgba(0,0,0,.6)}
   <input type="file" id="importFile" accept=".json,application/json" hidden>
 </header>
 
+<div class="upd" id="updBar" hidden><span>✨ Nova versão disponível · <a href="novidades.html" target="_blank" rel="noopener" style="color:inherit">ver novidades</a></span><button id="updBtn">Atualizar</button></div>
+
 <div class="modal" id="gModal" hidden>
   <div class="modal-box">
     <h2>Onde salvar no Google Drive?</h2>
@@ -459,6 +476,8 @@ body.dark .modal{background:rgba(0,0,0,.6)}
       <a href="#" class="on" id="navDocs" title="Esboços"><span class="ic">📝</span><span class="tx">Esboços</span></a>
       <a href="ajuda.html" target="_blank" rel="noopener" title="Como usar"><span class="ic">❓</span><span class="tx">Como usar</span></a>
       <a href="privacidade.html" target="_blank" rel="noopener" title="Privacidade"><span class="ic">🔒</span><span class="tx">Privacidade</span></a>
+      <a href="novidades.html" target="_blank" rel="noopener" title="Novidades"><span class="ic">🆕</span><span class="tx">Novidades</span></a>
+      <a href="#" id="navInstall" title="Instalar aplicativo" hidden><span class="ic">📲</span><span class="tx">Instalar aplicativo</span></a>
     </nav>
     <details class="sb-sec" id="secDocs" open>
       <summary title="Meus esboços"><span class="ic">📚</span><span class="tx">Meus esboços</span><span class="chev">›</span></summary>
@@ -523,7 +542,7 @@ body.dark .modal{background:rgba(0,0,0,.6)}
       <button id="importBtn">⬆ Importar backup (.json)</button>
       </div>
     </details>
-    <div class="sb-foot tx">Desenvolvido por Mateus Miotto</div>
+    <div class="sb-foot tx">Desenvolvido por Mateus Miotto<br><a href="novidades.html" target="_blank" rel="noopener" id="verLink">Versão <span id="appVer"></span></a></div>
    </div>
   </aside>
 
@@ -546,6 +565,7 @@ body.dark .modal{background:rgba(0,0,0,.6)}
       <label><input type="checkbox" id="vNotes"> Mostrar anotações</label>
       <label><input type="checkbox" id="vTasks"> Mostrar pendências</label>
       <span class="sp"></span>
+      <button id="wakeBtn" title="Manter a tela do aparelho ligada enquanto prega">☀ Manter tela ligada</button>
       <button id="fsMinus" title="Diminuir letra">A−</button>
       <button id="fsPlus" title="Aumentar letra">A+</button>
     </div>
@@ -1161,7 +1181,7 @@ $$('.sb-sec > summary').forEach(sm=>sm.addEventListener('click',e=>{
 document.addEventListener('click',e=>{ if(isMobile()&&document.body.classList.contains('side-open')&&!e.target.closest('#side,#sideToggle,.modal'))document.body.classList.remove('side-open'); });
 
 /* Modo */
-$('#modeSeg').addEventListener('click',e=>{const m=e.target.dataset.mode; if(!m||m===mode)return; mode=m; render(); window.scrollTo({top:0});});
+$('#modeSeg').addEventListener('click',e=>{const m=e.target.dataset.mode; if(!m||m===mode)return; mode=m; if(mode==='edit'&&W.on){wakeOff();W.on=false;updWake();} render(); window.scrollTo({top:0});});
 $('#vNotes').onchange=e=>{state.view.notes=e.target.checked; save(false); renderBlocks();};
 $('#vTasks').onchange=e=>{state.view.tasks=e.target.checked; save(false); renderBlocks();};
 $('#fsMinus').onclick=()=>{state.view.fs=Math.max(.8,+(state.view.fs-.1).toFixed(2)); save(false); render();};
@@ -1819,9 +1839,58 @@ document.addEventListener('visibilitychange',()=>{
   if(document.visibilityState==='visible'&&G.state==='ok'&&!G.writing&&!saveT)gSync();
   if(document.visibilityState==='hidden'&&G.state==='ok'&&G.t){clearTimeout(G.t);gWrite();}
 });
-window.addEventListener('online',()=>{ if(G.state==='ok'&&G.dirty)gWrite(); });
+window.addEventListener('online',()=>{
+  setStatus('Internet de volta ✓');
+  if(G.state==='ok'&&G.dirty)gWrite();
+  else if(G.state==='error')gInit();
+  else if(G.state==='out')gResume();
+});
+window.addEventListener('offline',()=>setStatus('Sem internet — salvo neste aparelho'));
 
-render(); setStatus('Salvo ✓'); initFile(); gInit();
+/* ================= Aplicativo (PWA) ================= */
+const APP_VERSION='1.7'; $('#appVer').textContent=APP_VERSION;
+// Funcionamento sem internet e aviso de nova versão
+let swUpdating=false;
+if('serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname))){
+  navigator.serviceWorker.register('sw.js').then(reg=>{
+    const ask=w=>{ if(!w)return; $('#updBar').hidden=false;
+      $('#updBtn').onclick=async()=>{ $('#updBtn').disabled=true; clearTimeout(saveT); persist(); if(G.state==='ok'&&G.t){clearTimeout(G.t);try{await gWrite();}catch(_){}} swUpdating=true; w.postMessage('skipWaiting'); }; };
+    if(reg.waiting&&navigator.serviceWorker.controller)ask(reg.waiting);
+    reg.addEventListener('updatefound',()=>{const w=reg.installing; if(w)w.addEventListener('statechange',()=>{ if(w.state==='installed'&&navigator.serviceWorker.controller)ask(w); });});
+    setInterval(()=>reg.update().catch(()=>{}),60*60*1000);
+  }).catch(e=>console.warn('SW',e));
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{ if(swUpdating)location.reload(); });
+}
+// Botão "Instalar aplicativo"
+const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let installEvt=null;
+if(!isStandalone()&&isIOS)$('#navInstall').hidden=false;   // no iPhone o botão leva às instruções
+window.addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); installEvt=e; if(!isStandalone())$('#navInstall').hidden=false; });
+window.addEventListener('appinstalled',()=>{ installEvt=null; $('#navInstall').hidden=true; setStatus('Aplicativo instalado ✓'); });
+$('#navInstall').onclick=async e=>{
+  e.preventDefault();
+  if(installEvt){ installEvt.prompt(); try{await installEvt.userChoice;}catch(_){} installEvt=null; $('#navInstall').hidden=true; }
+  else window.open('ajuda.html#instalar','_blank','noopener');
+};
+// Manter a tela ligada no modo Púlpito
+const W={on:false,lock:null,vid:null};
+async function wakeOn(){
+  try{ if('wakeLock' in navigator&&window.isSecureContext){ W.lock=await navigator.wakeLock.request('screen'); W.lock.addEventListener('release',()=>{W.lock=null;}); return true; } }catch(_){}
+  try{
+    if(!W.vid){ W.vid=document.createElement('video'); W.vid.muted=true; W.vid.loop=true; W.vid.setAttribute('muted',''); W.vid.setAttribute('playsinline','');
+      W.vid.style.cssText='position:fixed;left:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none';
+      [[NOSLEEP_WEBM,'video/webm'],[NOSLEEP_MP4,'video/mp4']].forEach(([src,t])=>{const so=document.createElement('source');so.src=src;so.type=t;W.vid.appendChild(so);});
+      document.body.appendChild(W.vid); }
+    await W.vid.play(); return true;
+  }catch(_){ return false; }
+}
+function wakeOff(){ if(W.lock){W.lock.release().catch(()=>{});W.lock=null;} if(W.vid)W.vid.pause(); }
+function updWake(){ const b=$('#wakeBtn'); b.classList.toggle('on',W.on); b.textContent=W.on?'☀ Tela ligada':'☀ Manter tela ligada'; }
+$('#wakeBtn').onclick=async()=>{ if(W.on){wakeOff();W.on=false;setStatus('A tela pode apagar normalmente');} else { W.on=await wakeOn(); setStatus(W.on?'☀ A tela vai ficar ligada':'Este navegador não deixou manter a tela ligada'); } updWake(); };
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'&&W.on&&!W.lock)wakeOn(); });
+
+render(); setStatus(navigator.onLine===false?'Sem internet — salvo neste aparelho':'Salvo ✓'); initFile(); gInit();
 </script>
 </body>
 </html>
