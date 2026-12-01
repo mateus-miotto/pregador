@@ -36,6 +36,7 @@ code{background:var(--soft);padding:1px 6px;border-radius:4px;font-size:14px}
 .box.warn{background:#fbe9d0;border-left-color:#d9902b;color:#2a251f}
 table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}
 th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.nw,.nw td:first-child{white-space:nowrap}
 th{font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);font-weight:600}
 .steps{counter-reset:s;list-style:none;padding:0}
 .steps li{counter-increment:s;position:relative;padding-left:40px;margin:12px 0}
@@ -60,6 +61,7 @@ main a{color:var(--gold-deep)}
     <a href="#esboco">Montando o esboço</a>
     <a href="#formatar">Formatação</a>
     <a href="#pulpito">Modo Púlpito</a>
+    <a href="#tempo">Tempo da ministração</a>
     <a href="#drive">Google Drive</a>
     <a href="#aparelhos">Vários aparelhos</a>
     <a href="#backup">Backup</a>
@@ -88,7 +90,7 @@ main a{color:var(--gold-deep)}
     <h3>Cabeçalho</h3>
     <p>No topo do esboço ficam o título, a série, a data, o culto ou local, o texto-base e a <b>Ideia central</b>. A ideia central é a frase que a igreja deve levar para casa, e aparece em destaque no modo Púlpito.</p>
     <h3>Tipos de bloco</h3>
-    <table>
+    <table class="nw">
       <tr><th>Bloco</th><th>Para que serve</th></tr>
       <tr><td>§ Seção</td><td>Divide a mensagem. Escolha o tipo: Introdução, Ponto, Ilustração, Aplicação, Conclusão ou Apelo. Os pontos são numerados sozinhos (Ponto 1, 2, 3…). A frase de apoio continua na linha de baixo quando é longa.</td></tr>
       <tr><td>¶ Texto</td><td>O desenvolvimento, a explicação ou a ilustração, com formatação.</td></tr>
@@ -108,7 +110,7 @@ main a{color:var(--gold-deep)}
 
     <h2 id="formatar">Formatação</h2>
     <p>Selecione um trecho e use a barra de formatação:</p>
-    <table>
+    <table class="nw">
       <tr><th>Botão</th><th>O que faz</th></tr>
       <tr><td><b>N</b> <i>I</i> <u>S</u></td><td>Negrito, itálico e sublinhado (<kbd>Ctrl</kbd>+<kbd>B</kbd>, <kbd>I</kbd>, <kbd>U</kbd>)</td></tr>
       <tr><td>Destacar</td><td>Marca-texto dourado</td></tr>
@@ -126,6 +128,20 @@ main a{color:var(--gold-deep)}
       <li>O botão <b>🌙</b> liga o fundo escuro, que ajuda com pouca luz.</li>
     </ul>
 
+    <h2 id="tempo">Tempo da ministração</h2>
+    <p>O esboço é a base da mensagem: na hora de ministrar, cada parte é explicada, ilustrada e aplicada. Por isso, a estimativa do painel <b>Resumo</b> não é um tempo de leitura. Ela calcula quanto o esboço tende a render falado:</p>
+    <table class="nw">
+      <tr><th>Parte</th><th>Como conta</th></tr>
+      <tr><td>Cada seção</td><td>Um tempo de transição: cerca de 2 min por ponto e 1 a 1,5 min nas demais seções.</td></tr>
+      <tr><td>Texto</td><td>O que está escrito, multiplicado por 3, porque os tópicos são desenvolvidos ao falar.</td></tr>
+      <tr><td>Versículo</td><td>Leitura pausada, mais cerca de 1 min de comentário.</td></tr>
+      <tr><td>Anotações e pendências</td><td>Não contam, porque são só para você.</td></tr>
+    </table>
+    <h3>A estimativa aprende o seu ritmo</h3>
+    <p>Depois de ministrar, preencha <b>Duração real</b> no Resumo, por exemplo 42 min. A página compara a duração real com o que tinha estimado e passa a ajustar todas as estimativas ao seu jeito de pregar. Quanto mais mensagens você registrar, mais precisa ela fica. O Resumo mostra "estimativa no seu ritmo" quando o ajuste está ativo.</p>
+    <h3>Tempo planejado</h3>
+    <p>Se você tem um tempo definido, por exemplo 40 min, preencha <b>Tempo planejado</b>. A página avisa se o esboço está acima ou abaixo desse tempo. No painel <b>Estrutura</b>, cada seção mostra quantos minutos cabem para ela (ex.: <i>Ponto 1 ~12 min</i>), dividindo o tempo planejado pelo peso de cada parte.</p>
+
     <h2 id="drive">Google Drive: como funciona</h2>
     <p>Quando você entra com o Google, todos os seus esboços ficam num único arquivo, <code>esbocos-ministracao.json</code>, na pasta do Drive que você escolheu. Cada alteração é enviada para esse arquivo poucos segundos depois.</p>
     <h3>O que a página pode ver no seu Drive</h3>
@@ -141,7 +157,7 @@ main a{color:var(--gold-deep)}
       <li><b>Sair da conta Google:</b> use em computadores compartilhados. Os esboços continuam no Drive.</li>
     </ul>
     <h3>O ícone do Menu</h3>
-    <table>
+    <table class="nw">
       <tr><th>Ícone</th><th>Significado</th></tr>
       <tr><td>☁ Menu</td><td>Conectado e salvando no Google Drive</td></tr>
       <tr><td>⚠ Menu (laranja)</td><td>Algo precisa de atenção, por exemplo a sessão expirou ou falta escolher onde salvar</td></tr>
@@ -170,7 +186,7 @@ main a{color:var(--gold-deep)}
 
     <h2 id="exportar">Exportar e imprimir</h2>
     <p>No <b>⋮ Menu → Exportar e imprimir</b>:</p>
-    <table>
+    <table class="nw">
       <tr><th>Opção</th><th>O que gera</th></tr>
       <tr><td>📄 Word (.docx)</td><td>Documento do Word com o visual do tema escolhido. Abre no Word, no Google Docs e no LibreOffice.</td></tr>
       <tr><td>📱 Para o celular (.html)</td><td>Um arquivo só de leitura para abrir no celular sem internet, com letra ajustável, fundo escuro e o botão ☀ para manter a tela ligada.</td></tr>
@@ -208,7 +224,6 @@ main a{color:var(--gold-deep)}
     <ul>
       <li>Use <b>Duplicar</b> para aproveitar a estrutura de uma mensagem da mesma série.</li>
       <li>Coloque na <b>Ideia central</b> uma frase curta. Ela orienta todo o esboço.</li>
-      <li>O tempo do Resumo considera cerca de 120 palavras por minuto, e é só uma referência.</li>
     </ul>
 
     <h2 id="problemas">Problemas comuns</h2>

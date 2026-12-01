@@ -231,6 +231,14 @@ details.menu summary::-webkit-details-marker{display:none}
 .stat b{display:block;font-family:var(--serif);font-size:20px;font-weight:normal}
 .stat small{color:var(--muted);font-size:11px}
 .outline{list-style:none;margin:0;padding:0}
+.outline li .tm{float:right;font-family:var(--sans);font-style:normal;font-size:11.5px;color:var(--muted);margin-left:6px}
+.time-box{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);display:grid;gap:6px}
+.time-box label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--muted)}
+.time-box label span{display:flex;align-items:center;gap:5px;color:var(--muted)}
+.time-box input{width:62px;border:1px solid var(--line);border-radius:6px;background:var(--field);padding:4px 6px;text-align:right;font-size:13.5px;outline:none}
+.time-box input:focus{border-color:var(--gold)}
+.time-box small{font-size:11.5px;line-height:1.4;color:var(--muted)}
+.time-box small b{color:var(--ink);font-weight:600}
 .outline li{padding:5px 6px;border-radius:6px;cursor:pointer;font-family:var(--serif);font-size:14.5px;line-height:1.3}
 .outline li:hover{background:var(--tint)}
 .outline li small{display:block;font-family:var(--sans);font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--gold-deep)}
@@ -469,6 +477,11 @@ body.dark .modal{background:rgba(0,0,0,.6)}
     <div class="card">
       <h3>Resumo</h3>
       <div class="stats" id="stats"></div>
+      <div class="time-box">
+        <label>Tempo planejado<span><input type="number" id="durPlan" min="0" max="300" inputmode="numeric" placeholder="—"> min</span></label>
+        <label>Duração real<span><input type="number" id="durReal" min="0" max="300" inputmode="numeric" placeholder="—"> min</span></label>
+        <small id="timeHint"></small>
+      </div>
     </div>
     <div class="card">
       <h3>Estrutura</h3>
@@ -630,6 +643,7 @@ function cleanDoc(d){
   ['title','serie','local','base','ideia'].forEach(k=>d[k]=str(d[k]));
   d.data=/^\d{4}-\d{2}-\d{2}$/.test(d.data)?d.data:'';
   d.updated=+d.updated||0;
+  ['durPlan','durReal'].forEach(k=>{const v=Math.round(+d[k]);d[k]=v>0&&v<=600?v:0;});
   d.blocks=(Array.isArray(d.blocks)?d.blocks:[]).filter(b=>b&&typeof b==='object'&&TYPES[b.type]).map(b=>{
     if(!okId(b.id))b.id=uid();
     if('html' in b)b.html=cleanHTML(b.html);
@@ -795,21 +809,57 @@ function renderSidebar(){
       <small>${[fmtDate(d.data),d.serie].filter(Boolean).map(esc).join(' · ')||'—'}</small>${p?`<span class="badge" title="Pendências abertas">${p}</span>`:''}</button>`;}).join('')
     ||'<p class="empty">Nenhum esboço encontrado.</p>';
 }
+/* ===== Tempo de ministração =====
+   O esboço é a base: na hora de ministrar, cada parte é desenvolvida, explicada e aplicada.
+   A estimativa considera isso por tipo de bloco e, quando você informa a duração real de
+   mensagens já ministradas, se ajusta ao seu ritmo (mediana entre duração real e estimativa). */
+const countWords=h=>strip(h||'').split(/\s+/).filter(Boolean).length;
+const FALA_WPM=130;
+const SEC_BASE={intro:1.5,ponto:2,ilustracao:1,aplicacao:1,conclusao:1.5,apelo:1.5};
+function blockMinutes(b){
+  if(b.type==='section')return (SEC_BASE[b.kind]||1.5)+countWords((b.title||'')+' '+(b.sub||''))/FALA_WPM*2;
+  if(b.type==='text')return countWords(b.html)/FALA_WPM*3;       // tópicos escritos se expandem ao ministrar
+  if(b.type==='verse'){const n=countWords(b.html);return (n||b.ref)?n/110+1:0;} // leitura pausada + comentário
+  return 0;                                                           // anotações e pendências não contam
+}
+const rawEstimate=d=>d.blocks.reduce((s,b)=>s+blockMinutes(b),0);
+function calibration(skip){
+  const r=state.docs.filter(d=>d.durReal>0&&d!==skip).map(d=>{const e=rawEstimate(d);return e>=3?d.durReal/e:0;}).filter(Boolean).sort((a,b)=>a-b);
+  if(!r.length)return{f:1,n:0};
+  const m=r.length%2?r[(r.length-1)/2]:(r[r.length/2-1]+r[r.length/2])/2;
+  return{f:Math.min(4,Math.max(.4,m)),n:r.length};
+}
+function timePlan(d){
+  const C=calibration(d), raw=rawEstimate(d), est=raw>=.5?Math.max(1,Math.round(raw*C.f)):0;
+  const seg={}; let curSec=null, firstSec=null;
+  d.blocks.forEach(b=>{ if(b.type==='section'){curSec=b.id; if(!firstSec)firstSec=b.id;} const k=curSec||'_pre'; seg[k]=(seg[k]||0)+blockMinutes(b); });
+  if(seg._pre&&firstSec){seg[firstSec]+=seg._pre;} delete seg._pre;
+  const total=Object.values(seg).reduce((a,b)=>a+b,0), budget=d.durPlan||raw*C.f, sec={};
+  if(total>0)Object.entries(seg).forEach(([id,v])=>{const m=Math.round(v/total*budget); if(m>0)sec[id]=m;});
+  return{est,sec,n:C.n};
+}
+function syncTimeInputs(){const d=cur(); $('#durPlan').value=d.durPlan||''; $('#durReal').value=d.durReal||'';}
 function renderPanel(){
   const d=cur(), nums=numbering();
   let words=0, verses=0;
   d.blocks.forEach(b=>{
     if(b.type==='verse'&&(b.ref||strip(b.html).trim()))verses++;
-    if(['text','verse'].includes(b.type))words+=strip(b.html).split(/\s+/).filter(Boolean).length;
-    if(b.type==='section')words+=((b.title||'')+' '+(b.sub||'')).split(/\s+/).filter(Boolean).length;
+    if(['text','verse'].includes(b.type))words+=countWords(b.html);
+    if(b.type==='section')words+=countWords((b.title||'')+' '+(b.sub||''));
   });
-  const pts=Object.keys(nums).length, mins=Math.max(1,Math.round(words/120)), p=pendCount(d);
+  const pts=Object.keys(nums).length, p=pendCount(d);
+  const T=timePlan(d), est=T.est;
   $('#stats').innerHTML=`<div class="stat"><b>${pts}</b><small>pontos</small></div><div class="stat"><b>${verses}</b><small>versículos</small></div>
-    <div class="stat"><b>${words}</b><small>palavras escritas</small></div><div class="stat"><b>≈${words?mins:0} min</b><small>de leitura em voz alta</small></div>`;
+    <div class="stat"><b>${est?'≈'+est+' min':'—'}</b><small>${T.n?'estimativa no seu ritmo':'estimativa de ministração'}</small></div><div class="stat"><b>${words}</b><small>palavras no esboço</small></div>`;
+  let hint='';
+  if(d.durPlan&&est){const df=est-d.durPlan; hint=Math.abs(df)<=Math.max(2,d.durPlan*.1)?`Estimativa <b>dentro do planejado</b>.`:df>0?`Estimativa <b>${df} min acima</b> do planejado: talvez valha enxugar.`:`Estimativa <b>${-df} min abaixo</b> do planejado: há espaço para desenvolver.`;}
+  hint+=(hint?' ':'')+(T.n?`Ajustada pelo seu ritmo em ${T.n} ${T.n>1?'mensagens':'mensagem'}.`:'Depois de ministrar, anote quanto durou: a estimativa passa a seguir o seu ritmo.');
+  $('#timeHint').innerHTML=hint;
 
   const out=[];
   d.blocks.forEach(b=>{
-    if(b.type==='section')out.push(`<li data-go="${b.id}"><small>${sectionLabel(b,nums[b.id])}</small>${esc(b.title)||'<span class="empty">sem título</span>'}</li>`);
+    const tm=T.sec[b.id]?`<em class="tm">~${T.sec[b.id]} min</em>`:'';
+    if(b.type==='section')out.push(`<li data-go="${b.id}">${tm}<small>${sectionLabel(b,nums[b.id])}</small>${esc(b.title)||'<span class="empty">sem título</span>'}</li>`);
     if(b.type==='verse'&&b.ref)out.push(`<li class="v" data-go="${b.id}">❝ ${esc(b.ref)}</li>`);
   });
   $('#outline').innerHTML=out.join('')||'<li class="empty">Adicione seções ao esboço.</li>';
@@ -827,10 +877,12 @@ function render(){
   $('#vNotes').checked=state.view.notes; $('#vTasks').checked=state.view.tasks;
   $('#paper').style.setProperty('--fs',state.view.fs);
   applyTheme();
+  syncTimeInputs();
   renderHead(); renderBlocks(); renderSidebar(); renderPanel();
 }
 
 /* ================= Ações ================= */
+['durPlan','durReal'].forEach(k=>$('#'+k).addEventListener('input',e=>{const v=Math.round(+e.target.value);cur()[k]=v>0&&v<=600?v:0;save();}));
 $('#darkBtn').onclick=()=>{darkOn=!darkOn; try{localStorage.setItem(DARK_KEY,darkOn?'1':'0');}catch(_){} applyTheme();};
 document.addEventListener('click',e=>{ $$('details.menu[open]').forEach(d=>{ if(!d.contains(e.target))d.open=false; }); });
 document.addEventListener('click',e=>{
