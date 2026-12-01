@@ -1400,13 +1400,13 @@ async function gAfterToken(interactive){
     gMetaSave(); setG('nofile'); if(interactive)$('#gModal').hidden=false;
   }catch(e){ if(interactive)gFail(e,'entrar'); else if(e.code!==401)console.warn(e); }
 }
-/* Mantém o login ao recarregar a página (F5): o acesso do Google fica guardado só nesta aba,
-   até expirar (1 hora) ou a aba ser fechada. Não é guardado em nenhum outro lugar. */
+/* Mantém o login ao recarregar a página e em novas abas: o acesso do Google fica guardado
+   neste navegador até expirar (1 hora) ou até "Sair da conta Google". */
 const TKEY='esbocos-gtok';
-function gTokSave(){try{sessionStorage.setItem(TKEY,JSON.stringify({t:G.token,e:G.exp}));}catch(_){}}
-function gTokClear(){try{sessionStorage.removeItem(TKEY);}catch(_){}}
+function gTokSave(){try{localStorage.setItem(TKEY,JSON.stringify({t:G.token,e:G.exp}));}catch(_){}}
+function gTokClear(){try{localStorage.removeItem(TKEY);}catch(_){}}
 async function gResume(){
-  let k=null; try{k=JSON.parse(sessionStorage.getItem(TKEY));}catch(_){}
+  let k=null; try{k=JSON.parse(localStorage.getItem(TKEY));}catch(_){}
   if(!k||!k.t||!(k.e>Date.now()+60000)){gTokClear();return;}
   G.token=k.t; G.exp=k.e; setStatus('Reconectando ao Google Drive…');
   await gAfterToken(false);
