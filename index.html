@@ -1296,24 +1296,25 @@ async function gInit(){
     G.tc=google.accounts.oauth2.initTokenClient({client_id:GC.clientId.trim(),scope:SCOPE,
       callback:r=>G._cb&&G._cb(r), error_callback:e=>G._err&&G._err(e)});
     G.ready=true; setG('out');
+    gResume();
     loadScript('https://apis.google.com/js/api.js').then(()=>gapi.load('picker',()=>{G.pickerReady=true;})).catch(e=>console.warn(e));
   }catch(e){console.warn(e);setG('error');}
 }
 // Precisa ser chamado a partir de um clique (o Google abre uma janelinha)
 function gToken(forceConsent){
   return new Promise((res,rej)=>{
-    G._cb=r=>{ if(r.error){rej(new Error(r.error));return;} G.token=r.access_token; G.exp=Date.now()+((+r.expires_in||3600)-90)*1000; res(r); };
+    G._cb=r=>{ if(r.error){rej(new Error(r.error));return;} G.token=r.access_token; G.exp=Date.now()+((+r.expires_in||3600)-90)*1000; gTokSave(); res(r); };
     G._err=e=>rej(new Error(e&&e.type||'popup_failed'));
     const o={prompt:forceConsent?'consent':''}; if(G.email)o.login_hint=G.email;
     G.tc.requestAccessToken(o);
   });
 }
 async function gApi(url,opt={}){
-  if(!G.token||Date.now()>G.exp){G.token=null;if(G.state==='ok'||G.state==='nofile')setG('expired');throw Object.assign(new Error('expired'),{code:401});}
+  if(!G.token||Date.now()>G.exp){G.token=null;gTokClear();if(G.state==='ok'||G.state==='nofile')setG('expired');throw Object.assign(new Error('expired'),{code:401});}
   let r;
   try{ r=await fetch(url,{...opt,headers:{...(opt.headers||{}),Authorization:'Bearer '+G.token}}); }
   catch(e){ throw Object.assign(new Error('offline'),{code:0}); }
-  if(r.status===401){G.token=null;setG('expired');throw Object.assign(new Error('expired'),{code:401});}
+  if(r.status===401){G.token=null;gTokClear();setG('expired');throw Object.assign(new Error('expired'),{code:401});}
   if(!r.ok){const t=await r.text().catch(()=>'' );throw Object.assign(new Error(`Drive respondeu ${r.status}: ${t.slice(0,300)}`),{code:r.status});}
   return r;
 }
@@ -1383,6 +1384,9 @@ async function gLogin(){
   $('#fileMenu').open=false;
   try{ await gToken(!G.email); }
   catch(e){ if(!/popup_closed|access_denied/.test(e.message))alert('Não foi possível entrar com o Google: '+e.message); return; }
+  await gAfterToken(true);
+}
+async function gAfterToken(interactive){
   try{
     const about=await (await gApi(`${DAPI}/about?fields=user(displayName,emailAddress,photoLink)`)).json();
     G.user=about.user; G.email=about.user.emailAddress||'';
@@ -1393,8 +1397,20 @@ async function gLogin(){
     }
     const f=await gFindAppFile();
     if(f){ await gAttach(f.id,f.name); setStatus('Esboços carregados do Google Drive ✓'); return; }
-    gMetaSave(); setG('nofile'); $('#gModal').hidden=false;
-  }catch(e){ gFail(e,'entrar'); }
+    gMetaSave(); setG('nofile'); if(interactive)$('#gModal').hidden=false;
+  }catch(e){ if(interactive)gFail(e,'entrar'); else if(e.code!==401)console.warn(e); }
+}
+/* Mantém o login ao recarregar a página (F5): o acesso do Google fica guardado só nesta aba,
+   até expirar (1 hora) ou a aba ser fechada. Não é guardado em nenhum outro lugar. */
+const TKEY='esbocos-gtok';
+function gTokSave(){try{sessionStorage.setItem(TKEY,JSON.stringify({t:G.token,e:G.exp}));}catch(_){}}
+function gTokClear(){try{sessionStorage.removeItem(TKEY);}catch(_){}}
+async function gResume(){
+  let k=null; try{k=JSON.parse(sessionStorage.getItem(TKEY));}catch(_){}
+  if(!k||!k.t||!(k.e>Date.now()+60000)){gTokClear();return;}
+  G.token=k.t; G.exp=k.e; setStatus('Reconectando ao Google Drive…');
+  await gAfterToken(false);
+  if(G.state==='ok')setStatus('Google Drive conectado ✓');
 }
 function gPicker(mode){
   return new Promise((res,rej)=>{
@@ -1447,7 +1463,7 @@ function gLogout(){
   $('#fileMenu').open=false;
   if(!confirm('Sair da conta Google nesta página? Os esboços continuam no seu Drive e também neste aparelho.'))return;
   try{ if(G.token&&google.accounts.oauth2.revoke)google.accounts.oauth2.revoke(G.token,()=>{}); }catch(_){}
-  G.token=null; G.user=null; G.email=''; G.fileId=null; G.fileName=null; gMetaSave(); setG('out'); setStatus('Saiu da conta Google');
+  G.token=null; gTokClear(); G.user=null; G.email=''; G.fileId=null; G.fileName=null; gMetaSave(); setG('out'); setStatus('Saiu da conta Google');
 }
 $('#gTopLogin').onclick=gLogin; $('#gLogin').onclick=gLogin; $('#gLogout').onclick=gLogout;
 $('#gFolder').onclick=gChooseFolder; $('#gOpen').onclick=gOpenFile;
@@ -1455,7 +1471,7 @@ $('#gmFolder').onclick=gChooseFolder; $('#gmRoot').onclick=gChooseRoot; $('#gmFi
 $('#gmLater').onclick=()=>{$('#gModal').hidden=true;};
 $('#gBarBtn').onclick=()=>{ if(G.state==='nofile')$('#gModal').hidden=false; else gLogin(); };
 // Expiração do acesso (o Google libera por 1 hora)
-setInterval(()=>{ if((G.state==='ok'||G.state==='nofile')&&G.token&&Date.now()>G.exp){G.token=null;setG('expired');} },30000);
+setInterval(()=>{ if((G.state==='ok'||G.state==='nofile')&&G.token&&Date.now()>G.exp){G.token=null;gTokClear();setG('expired');} },30000);
 document.addEventListener('visibilitychange',()=>{
   if(document.visibilityState==='visible'&&G.state==='ok'&&!G.writing&&!saveT)gSync();
   if(document.visibilityState==='hidden'&&G.state==='ok'&&G.t){clearTimeout(G.t);gWrite();}
