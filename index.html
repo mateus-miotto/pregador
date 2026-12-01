@@ -383,7 +383,10 @@ body.dark .modal{background:rgba(0,0,0,.6)}
   padding:10px 12px 10px 16px;border-radius:24px;box-shadow:0 8px 24px rgba(0,0,0,.25);font-size:14px;white-space:nowrap}
 .upd[hidden]{display:none!important}
 .upd button{background:var(--gold);color:#fff;border:0;border-radius:16px;padding:6px 14px;font-weight:600}
+#wakeBtn{display:none}
+body.read #wakeBtn{display:inline-block}
 #wakeBtn.on{background:var(--gold);color:#fff;border-color:var(--gold)}
+#wakeBtn:not(.on){opacity:.85}
 
 /* ---------- Responsivo ---------- */
 @media (max-width:1180px){
@@ -446,6 +449,7 @@ body.dark .modal{background:rgba(0,0,0,.6)}
     <button data-mode="read">Púlpito</button>
   </div>
   <button class="tbtn icon-tb" id="darkBtn" title="Fundo escuro">🌙</button>
+  <button class="tbtn wake-tb" id="wakeBtn" title="Manter a tela do aparelho ligada enquanto prega">🔆<span class="lbl"> Tela ligada</span></button>
   <div class="sp"></div>
   <span class="status" id="status">Salvo</span>
   <button class="g-btn" id="gTopLogin" hidden><svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.1 1.4-4.9 2.3-8.2 2.3-6.3 0-11.6-4.2-13.5-10l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg><span>Entrar com Google</span></button>
@@ -565,7 +569,6 @@ body.dark .modal{background:rgba(0,0,0,.6)}
       <label><input type="checkbox" id="vNotes"> Mostrar anotações</label>
       <label><input type="checkbox" id="vTasks"> Mostrar pendências</label>
       <span class="sp"></span>
-      <button id="wakeBtn" title="Manter a tela do aparelho ligada enquanto prega">☀ Manter tela ligada</button>
       <button id="fsMinus" title="Diminuir letra">A−</button>
       <button id="fsPlus" title="Aumentar letra">A+</button>
     </div>
@@ -1848,7 +1851,7 @@ window.addEventListener('online',()=>{
 window.addEventListener('offline',()=>setStatus('Sem internet — salvo neste aparelho'));
 
 /* ================= Aplicativo (PWA) ================= */
-const APP_VERSION='1.7'; $('#appVer').textContent=APP_VERSION;
+const APP_VERSION='1.8'; $('#appVer').textContent=APP_VERSION;
 // Funcionamento sem internet e aviso de nova versão
 let swUpdating=false;
 if('serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname))){
@@ -1886,8 +1889,8 @@ async function wakeOn(){
   }catch(_){ return false; }
 }
 function wakeOff(){ if(W.lock){W.lock.release().catch(()=>{});W.lock=null;} if(W.vid)W.vid.pause(); }
-function updWake(){ const b=$('#wakeBtn'); b.classList.toggle('on',W.on); b.textContent=W.on?'☀ Tela ligada':'☀ Manter tela ligada'; }
-$('#wakeBtn').onclick=async()=>{ if(W.on){wakeOff();W.on=false;setStatus('A tela pode apagar normalmente');} else { W.on=await wakeOn(); setStatus(W.on?'☀ A tela vai ficar ligada':'Este navegador não deixou manter a tela ligada'); } updWake(); };
+function updWake(){ const b=$('#wakeBtn'); b.classList.toggle('on',W.on); b.title=W.on?'Tela ligada — toque para desligar':'Manter a tela do aparelho ligada enquanto prega'; b.innerHTML=W.on?'🔆<span class="lbl"> Tela ligada ✓</span>':'🔆<span class="lbl"> Tela ligada</span>'; }
+$('#wakeBtn').onclick=async()=>{ if(W.on){wakeOff();W.on=false;setStatus('A tela pode apagar normalmente');} else { W.on=await wakeOn(); setStatus(W.on?'🔆 A tela vai ficar ligada':'Este navegador não deixou manter a tela ligada'); } updWake(); };
 document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'&&W.on&&!W.lock)wakeOn(); });
 
 render(); setStatus(navigator.onLine===false?'Sem internet — salvo neste aparelho':'Salvo ✓'); initFile(); gInit();
