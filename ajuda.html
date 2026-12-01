@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2a251f">
+<title>Como usar — Esboço de Ministração</title>
+<style>
+:root{--bg:#eee8db;--paper:#fffdf8;--ink:#2a251f;--muted:#7c7266;--line:#e4dac7;--gold:#b08a3e;--gold-deep:#86672a;--soft:#f5ead0;--tint:#f8f3e8;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#171512;--paper:#221f1b;--ink:#ece4d6;--muted:#a99f90;--line:#38332c;--gold:#c9a45a;--gold-deep:#d9b46a;--soft:#3a3122;--tint:#2a2621}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6}
+header{background:#2a251f;color:#f4ecdc;padding:14px 20px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+header svg{width:22px;height:22px;color:#f7e3a0;flex:none}
+header .t{font-family:var(--serif);font-size:18px}
+header .t b{color:#f7e3a0;font-weight:normal}
+header a{margin-left:auto;color:#f4ecdc;text-decoration:none;border:1px solid rgba(255,255,255,.2);border-radius:7px;padding:6px 12px;font-size:14px;white-space:nowrap}
+header a:hover{background:rgba(255,255,255,.1)}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 20px 60px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;align-items:start}
+nav{position:sticky;top:76px;font-size:14px}
+nav b{display:block;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+nav a{display:block;color:var(--ink);text-decoration:none;padding:5px 10px;border-radius:7px}
+nav a:hover{background:var(--tint)}
+main{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:36px 44px 48px}
+h1{font-family:var(--serif);font-weight:normal;font-size:34px;line-height:1.2;margin:0 0 6px}
+.lead{color:var(--muted);margin:0 0 8px;font-size:17px}
+h2{font-family:var(--serif);font-weight:normal;font-size:25px;margin:44px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line);scroll-margin-top:80px}
+h3{font-size:16px;margin:22px 0 6px;color:var(--gold-deep)}
+p{margin:8px 0}
+ul,ol{padding-left:22px;margin:8px 0}
+li{margin:4px 0}
+kbd{font-family:var(--sans);font-size:13px;background:var(--tint);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px}
+code{background:var(--soft);padding:1px 6px;border-radius:4px;font-size:14px}
+.box{background:var(--soft);border-left:4px solid var(--gold);border-radius:4px 10px 10px 4px;padding:12px 16px;margin:14px 0}
+.box.warn{background:#fbe9d0;border-left-color:#d9902b;color:#2a251f}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);font-weight:600}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding-left:40px;margin:12px 0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:40px;font-weight:300}
+footer a{color:var(--muted)}
+main a{color:var(--gold-deep)}
+@media (max-width:860px){.wrap{grid-template-columns:1fr;padding:14px 12px 40px}nav{position:static;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px}main{padding:24px 18px 32px}h1{font-size:28px}header .t{font-size:16px}}
+</style>
+</head>
+<body>
+<header>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10 5.1 7 4.6 3.5 5.1v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5v-13C17 4.6 14 5.1 12 6.6z"/><path d="M12 6.6v13"/><path d="M16.3 8.2v5.2M14.6 9.9h3.4"/></svg>
+  <span class="t">Esboço de <b>Ministração</b> · Como usar</span>
+  <a href="./">← Voltar ao editor</a>
+</header>
+
+<div class="wrap">
+  <nav>
+    <b>Nesta página</b>
+    <a href="#comecar">Começando</a>
+    <a href="#esboco">Montando o esboço</a>
+    <a href="#formatar">Formatação</a>
+    <a href="#pulpito">Modo Púlpito</a>
+    <a href="#drive">Google Drive</a>
+    <a href="#aparelhos">Vários aparelhos</a>
+    <a href="#backup">Backup</a>
+    <a href="#exportar">Exportar e imprimir</a>
+    <a href="#celular">Usando no celular</a>
+    <a href="#aparencia">Aparência</a>
+    <a href="#atalhos">Atalhos e dicas</a>
+    <a href="#problemas">Problemas comuns</a>
+    <a href="#privacidade">Privacidade</a>
+  </nav>
+
+  <main>
+    <h1>Como usar o Esboço de Ministração</h1>
+    <p class="lead">O Esboço de Ministração é um editor para preparar pregações e ministrações. Com ele você organiza o esboço, pode pregar direto pela tela e mantém tudo salvo no seu Google Drive.</p>
+
+    <h2 id="comecar">Começando</h2>
+    <ol class="steps">
+      <li>Clique em <b>Entrar com Google</b>, na barra de cima, e escolha sua conta.</li>
+      <li>Na primeira vez, escolha onde salvar: <b>uma pasta do Drive</b> ou <b>o Meu Drive</b>.</li>
+      <li>Clique em <b>+ Novo esboço</b>, na coluna da esquerda, e comece a escrever. Cada esboço novo já vem com um modelo: Introdução, 3 pontos, Conclusão, Apelo e uma lista de pendências.</li>
+    </ol>
+    <div class="box">Não precisa apertar "salvar". Cada alteração é gravada sozinha, e a barra de cima mostra <b>Salvo no Google Drive ✓</b> com o horário.</div>
+    <p>Você também pode usar sem conta Google. Nesse caso, os esboços ficam só no navegador daquele aparelho. Veja <a href="#backup">Backup</a> para não correr o risco de perder nada.</p>
+
+    <h2 id="esboco">Montando o esboço</h2>
+    <h3>Cabeçalho</h3>
+    <p>No topo do esboço ficam o título, a série, a data, o culto ou local, o texto-base e a <b>Ideia central</b>. A ideia central é a frase que a igreja deve levar para casa, e aparece em destaque no modo Púlpito.</p>
+    <h3>Tipos de bloco</h3>
+    <table>
+      <tr><th>Bloco</th><th>Para que serve</th></tr>
+      <tr><td>§ Seção</td><td>Divide a mensagem. Escolha o tipo: Introdução, Ponto, Ilustração, Aplicação, Conclusão ou Apelo. Os pontos são numerados sozinhos (Ponto 1, 2, 3…). A frase de apoio continua na linha de baixo quando é longa.</td></tr>
+      <tr><td>¶ Texto</td><td>O desenvolvimento, a explicação ou a ilustração, com formatação.</td></tr>
+      <tr><td>❝ Versículo</td><td>Fica em destaque, com a referência (ex.: <code>Tiago 1:5-8</code>) e a versão (NVI, ARA, NAA…).</td></tr>
+      <tr><td>✎ Anotação</td><td>Um lembrete pessoal em estilo post-it, em 4 cores. No Púlpito, você decide se as anotações aparecem.</td></tr>
+      <tr><td>☑ Pendências</td><td>Uma lista com caixas de marcar para o que falta preparar: ilustração, slides, revisão.</td></tr>
+    </table>
+    <h3>Adicionar, mover e excluir</h3>
+    <ul>
+      <li><b>Adicionar entre dois blocos:</b> passe o mouse no espaço entre eles e clique no <b>+</b>. Para adicionar no fim do esboço, use a barra "Adicionar".</li>
+      <li><b>Mover:</b> arraste o bloco pela alça <b>⋮⋮</b>, ou use as setas <b>↑ ↓</b>.</li>
+      <li><b>Duplicar ou excluir:</b> use os botões <b>⧉</b> e <b>✕</b> no canto do bloco.</li>
+      <li><b>Navegar:</b> clique em qualquer parte do painel <b>Estrutura</b>, à direita, para ir direto a ela. O painel <b>Resumo</b> mostra o tempo aproximado de fala.</li>
+    </ul>
+    <h3>Vários esboços</h3>
+    <p>A coluna da esquerda lista todos os seus esboços. O número em destaque ao lado de cada um mostra as pendências em aberto. Use a busca para encontrar um esboço por título, série ou palavra. Os botões <b>Duplicar</b> e <b>Excluir</b> agem sobre o esboço aberto.</p>
+
+    <h2 id="formatar">Formatação</h2>
+    <p>Selecione um trecho e use a barra de formatação:</p>
+    <table>
+      <tr><th>Botão</th><th>O que faz</th></tr>
+      <tr><td><b>N</b> <i>I</i> <u>S</u></td><td>Negrito, itálico e sublinhado (<kbd>Ctrl</kbd>+<kbd>B</kbd>, <kbd>I</kbd>, <kbd>U</kbd>)</td></tr>
+      <tr><td>Destacar</td><td>Marca-texto dourado</td></tr>
+      <tr><td><b>A</b> preto / <b style="color:#b3261e">A</b> vermelho</td><td>O preto volta o texto para a cor normal, que acompanha o tema e o fundo escuro. O vermelho serve para enfatizar.</td></tr>
+      <tr><td>• Lista</td><td>Lista com marcadores</td></tr>
+      <tr><td>Limpar</td><td>Remove toda a formatação do trecho</td></tr>
+    </table>
+    <p>Texto colado de sites ou do Word entra sem a formatação original, para não bagunçar o esboço.</p>
+
+    <h2 id="pulpito">Modo Púlpito</h2>
+    <p>Clique em <b>Púlpito</b>, ao lado de Editar, para ver uma versão limpa, pronta para pregar:</p>
+    <ul>
+      <li><b>A− / A+</b> mudam o tamanho da letra.</li>
+      <li><b>Mostrar anotações</b> e <b>Mostrar pendências</b> escolhem o que aparece. Essas opções valem também para a impressão e para os arquivos exportados.</li>
+      <li>O botão <b>🌙</b> liga o fundo escuro, que ajuda com pouca luz.</li>
+    </ul>
+
+    <h2 id="drive">Google Drive: como funciona</h2>
+    <p>Quando você entra com o Google, todos os seus esboços ficam num único arquivo, <code>esbocos-ministracao.json</code>, na pasta do Drive que você escolheu. Cada alteração é enviada para esse arquivo poucos segundos depois.</p>
+    <h3>O que a página pode ver no seu Drive</h3>
+    <p>A página só enxerga <b>os arquivos que ela mesma criou</b> ou que <b>você abriu nela</b>. Ela não vê nem altera seus outros documentos, fotos ou pastas.</p>
+    <h3>A sessão de 1 hora</h3>
+    <p>O Google libera o acesso por 1 hora de cada vez. Depois disso, aparece a faixa azul <b>Continuar</b>, e basta um clique. Enquanto isso, tudo continua salvo no navegador, e nada se perde. Ao clicar, o que você escreveu nesse intervalo vai para o Drive.</p>
+    <p>Dentro dessa hora, o login continua ativo mesmo se você recarregar a página (<kbd>F5</kbd>), abrir uma nova aba ou fechar e abrir o navegador.</p>
+    <h3>Opções no ⋮ Menu → Google Drive</h3>
+    <ul>
+      <li><b>Mudar a pasta no Drive:</b> move o arquivo de esboços para outra pasta.</li>
+      <li><b>Abrir outro arquivo de esboços:</b> troca para um arquivo <code>.json</code> de esboços que já existe no Drive. O que já está no aparelho é juntado com o arquivo.</li>
+      <li><b>Ver o arquivo no Google Drive:</b> abre o arquivo no Drive.</li>
+      <li><b>Sair da conta Google:</b> use em computadores compartilhados. Os esboços continuam no Drive.</li>
+    </ul>
+    <h3>O ícone do Menu</h3>
+    <table>
+      <tr><th>Ícone</th><th>Significado</th></tr>
+      <tr><td>☁ Menu</td><td>Conectado e salvando no Google Drive</td></tr>
+      <tr><td>⚠ Menu (laranja)</td><td>Algo precisa de atenção, por exemplo a sessão expirou ou falta escolher onde salvar</td></tr>
+      <tr><td>⋮ Menu</td><td>Sem conexão com o Drive: os esboços ficam salvos só neste navegador</td></tr>
+    </table>
+
+    <h2 id="aparelhos">Usando em vários aparelhos</h2>
+    <ol class="steps">
+      <li>Abra o endereço do site no outro aparelho, seja computador, celular ou tablet.</li>
+      <li>Entre com a <b>mesma conta Google</b>. Os esboços aparecem sozinhos, sem precisar escolher a pasta de novo.</li>
+    </ol>
+    <p>A página sempre fica com a versão mais recente. Quando você volta para uma aba que estava aberta, ela confere se houve mudança em outro aparelho e se atualiza.</p>
+    <div class="box warn">Evite editar <b>o mesmo esboço</b> em dois aparelhos <b>ao mesmo tempo</b>. A última versão salva prevalece, e o que foi escrito no outro aparelho pode ser substituído.</div>
+
+    <h2 id="backup">Backup</h2>
+    <p>Com o Google Drive conectado, o próprio arquivo no Drive já é a sua cópia de segurança. Mesmo assim, vale fazer um backup manual de vez em quando, por exemplo uma vez por mês ou antes de uma série importante:</p>
+    <ul>
+      <li><b>⋮ Menu → Exportar backup (.json):</b> baixa um arquivo com <b>todos</b> os seus esboços.</li>
+      <li><b>⋮ Menu → Importar backup (.json):</b> traz os esboços de um backup de volta. Esboços com o mesmo nome interno são substituídos, e os demais são mantidos.</li>
+    </ul>
+    <p>O backup também serve para passar esboços para outra pessoa ou para outra conta.</p>
+    <div class="box warn">Só importe backups de pessoas em quem você confia. A página limpa qualquer conteúdo suspeito antes de exibir, mas é um cuidado a mais.</div>
+    <h3>Sem conta Google: arquivo no computador</h3>
+    <p>No Chrome ou no Edge do computador, a opção <b>⋮ Menu → Arquivo no computador → Escolher onde salvar</b> grava os esboços automaticamente num arquivo da pasta que você escolher. Pode ser, por exemplo, a pasta do Google Drive para computador. Ao reabrir a página, o navegador pode pedir para <b>Reconectar</b>.</p>
+    <div class="box warn">Sem o Google Drive e sem esse arquivo, os esboços ficam <b>só no navegador</b>. Se você limpar os dados de navegação, eles se perdem. Nesse caso, faça backup com frequência.</div>
+
+    <h2 id="exportar">Exportar e imprimir</h2>
+    <p>No <b>⋮ Menu → Exportar e imprimir</b>:</p>
+    <table>
+      <tr><th>Opção</th><th>O que gera</th></tr>
+      <tr><td>📄 Word (.docx)</td><td>Documento do Word com o visual do tema escolhido. Abre no Word, no Google Docs e no LibreOffice.</td></tr>
+      <tr><td>📱 Para o celular (.html)</td><td>Um arquivo só de leitura para abrir no celular sem internet, com letra ajustável, fundo escuro e o botão ☀ para manter a tela ligada.</td></tr>
+      <tr><td>📝 Texto simples (.txt)</td><td>Texto puro, bom para colar no WhatsApp.</td></tr>
+      <tr><td>🖨 Imprimir / salvar PDF</td><td>Imprime a versão do Púlpito. Para gerar PDF, escolha "Salvar como PDF" na janela de impressão (<kbd>Ctrl</kbd>+<kbd>P</kbd>).</td></tr>
+    </table>
+    <p>Todos esses formatos saem sempre com fundo claro, mesmo que você esteja usando o modo escuro.</p>
+
+    <h2 id="celular">Usando no celular</h2>
+    <ul>
+      <li>Abra o endereço do site no <b>Chrome</b> (Android) ou no <b>Safari</b> (iPhone) e toque no botão <b>G</b> para entrar.</li>
+      <li><b>Atalho na tela inicial:</b> no menu do navegador, toque em <b>Adicionar à tela inicial</b>. O site passa a abrir como um aplicativo.</li>
+      <li>No celular, a lista de esboços fica no botão <b>☰</b>, no canto superior esquerdo.</li>
+      <li><b>Para pregar pelo celular:</b> use o modo Púlpito com o fundo escuro. Se quiser algo que funcione sem internet e com a tela sempre ligada, exporte com <b>Para o celular (.html)</b>.</li>
+    </ul>
+
+    <h2 id="aparencia">Aparência</h2>
+    <p>Em <b>⋮ Menu → Aparência</b>, escolha o tema e a paleta de cores:</p>
+    <table>
+      <tr><th>Tema</th><th>Estilo</th><th>Paletas</th></tr>
+      <tr><td>Elegante</td><td>Letra serifada, tons de papel</td><td>Dourado, Vinho, Oliva, Azul-noite</td></tr>
+      <tr><td>Minimalista</td><td>Limpo e claro, sem serifas</td><td>Grafite, Azul, Verde, Terracota</td></tr>
+      <tr><td>Corporativo</td><td>Sóbrio, títulos fortes</td><td>Azul-marinho, Petróleo, Bordô, Grafite</td></tr>
+    </table>
+    <p>O tema e a paleta são salvos junto com os esboços, então aparecem iguais em todos os aparelhos. O fundo escuro (🌙) é escolhido em cada aparelho separadamente.</p>
+
+    <h2 id="atalhos">Atalhos e dicas</h2>
+    <table>
+      <tr><th>Atalho</th><th>Ação</th></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>Salva na hora, sem esperar os segundos de costume</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>P</kbd></td><td>Imprime ou salva em PDF</td></tr>
+      <tr><td><kbd>Enter</kbd> numa pendência</td><td>Cria a próxima pendência</td></tr>
+      <tr><td><kbd>Backspace</kbd> numa pendência vazia</td><td>Apaga a pendência</td></tr>
+    </table>
+    <ul>
+      <li>Use <b>Duplicar</b> para aproveitar a estrutura de uma mensagem da mesma série.</li>
+      <li>Coloque na <b>Ideia central</b> uma frase curta. Ela orienta todo o esboço.</li>
+      <li>O tempo do Resumo considera cerca de 120 palavras por minuto, e é só uma referência.</li>
+    </ul>
+
+    <h2 id="problemas">Problemas comuns</h2>
+    <table>
+      <tr><th>O que acontece</th><th>O que fazer</th></tr>
+      <tr><td>A página não mostra a versão nova</td><td>Recarregue com <kbd>Ctrl</kbd>+<kbd>F5</kbd>.</td></tr>
+      <tr><td>A janela do Google não abre</td><td>Permita pop-ups para o site, no ícone da barra de endereço.</td></tr>
+      <tr><td>Faixa azul "Continuar"</td><td>É a renovação de hora em hora do Google. Clique em Continuar.</td></tr>
+      <tr><td>"Arquivo não encontrado no Drive"</td><td>O arquivo foi para a lixeira ou foi apagado. Restaure-o da lixeira do Drive, ou escolha onde salvar de novo. Os esboços do aparelho são mantidos.</td></tr>
+      <tr><td>"Sem internet — salvo neste aparelho"</td><td>Continue escrevendo normalmente. Quando a internet voltar, a página envia tudo para o Drive.</td></tr>
+      <tr><td>Um esboço sumiu</td><td>Confira se você entrou com a conta Google certa. Se fez backup, use <b>Importar backup</b>.</td></tr>
+    </table>
+
+    <h2 id="privacidade">Privacidade</h2>
+    <p>Este site não tem servidor nem banco de dados. Os esboços ficam no seu navegador e no seu Google Drive, e só você tem acesso a eles. Cada pessoa que usa o site entra com a própria conta e tem os próprios esboços. Leia a <a href="privacidade.html">Política de Privacidade</a> completa.</p>
+
+    <footer>Esboço de Ministração · Desenvolvido por Mateus Miotto</footer>
+  </main>
+</div>
+</body>
+</html>
