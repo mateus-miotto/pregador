@@ -29,7 +29,8 @@ window.GOOGLE_CONFIG = {
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html,body{margin:0;height:100%}
+html,body{margin:0}
+body{min-height:100vh}
 body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px}
 button{font:inherit;color:inherit;cursor:pointer}
 input,select,textarea{font:inherit;color:inherit}
@@ -127,7 +128,7 @@ details.menu summary::-webkit-details-marker{display:none}
 .main{min-width:0}
 .paper{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 10px 30px rgba(70,50,20,.07);
   padding:40px 56px 48px;max-width:860px;margin:0 auto}
-.fmtbar,.readbar{position:sticky;top:62px;z-index:20;display:flex;flex-wrap:wrap;gap:4px;align-items:center;
+.fmtbar,.readbar{position:sticky;top:calc(var(--top-h,56px) + 6px);z-index:20;display:flex;flex-wrap:wrap;gap:4px;align-items:center;
   max-width:860px;margin:0 auto 10px;background:var(--paper);backdrop-filter:blur(4px);
   border:1px solid var(--line);border-radius:10px;padding:6px 8px}
 .fmtbar button,.readbar button{background:none;border:1px solid transparent;border-radius:6px;padding:4px 9px;min-width:32px}
@@ -138,6 +139,7 @@ details.menu summary::-webkit-details-marker{display:none}
 .hl-sw{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--gold-hl);vertical-align:-1px;border:1px solid #e0c36c}
 
 /* Cabeçalho */
+textarea.auto{display:block;resize:none;overflow:hidden;white-space:pre-wrap;overflow-wrap:break-word;color:var(--ink)}
 .h-title{width:100%;border:0;background:none;font-family:var(--serif);font-size:34px;line-height:1.15;padding:4px 0;outline:none}
 .h-title::placeholder{color:var(--ph)}
 .h-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0 12px}
@@ -171,7 +173,7 @@ details.menu summary::-webkit-details-marker{display:none}
 .sec-row select{border:0;background:var(--gold-soft);color:var(--gold-deep);border-radius:20px;padding:3px 10px;font-size:11px;
   letter-spacing:1px;text-transform:uppercase;font-weight:600;outline:none}
 .sec-num{font-family:var(--serif);color:var(--gold);font-size:15px}
-.sec-title{display:block;width:100%;border:0;background:none;outline:none;font-family:var(--serif);font-size:25px;padding:4px 0 0;border-bottom:1px solid var(--line)}
+.sec-title{display:block;width:100%;border:0;background:none;outline:none;font-family:var(--serif);font-size:25px;line-height:1.25;padding:4px 0 2px;border-bottom:1px solid var(--line)}
 .sec-sub{display:block;width:100%;border:0;background:none;outline:none;font-family:var(--serif);font-style:italic;color:var(--muted);font-size:16px;line-height:1.45;padding:6px 0 0;resize:none;overflow:hidden;white-space:pre-wrap;overflow-wrap:break-word}
 .sec-title::placeholder,.sec-sub::placeholder{color:var(--ph)}
 .block.t-section{margin-top:18px}
@@ -200,9 +202,10 @@ details.menu summary::-webkit-details-marker{display:none}
 .prog{height:5px;background:var(--tint);border-radius:5px;overflow:hidden;margin:8px 0 6px}
 .prog i{display:block;height:100%;background:var(--ok);transition:width .2s}
 .ck ul{list-style:none;margin:0;padding:0}
-.ck li{display:flex;align-items:center;gap:8px;padding:3px 0}
-.ck li input[type=checkbox]{width:17px;height:17px;accent-color:var(--ok);flex:none;margin:0}
-.it-text{flex:1;border:0;outline:none;background:none;font-size:14.5px;padding:4px 0;border-bottom:1px solid transparent}
+.ck li{display:flex;align-items:flex-start;gap:8px;padding:3px 0}
+.ck li input[type=checkbox]{width:17px;height:17px;accent-color:var(--ok);flex:none;margin:5px 0 0}
+.ck li .it-del{margin-top:4px}
+.it-text{flex:1;min-width:0;border:0;outline:none;background:none;font-size:14.5px;line-height:1.4;padding:3px 0;border-bottom:1px solid transparent}
 .it-text:focus{border-bottom-color:var(--line)}
 .ck li.done .it-text{text-decoration:line-through;color:var(--ph)}
 .it-del{background:none;border:0;color:var(--ph);opacity:0;padding:0 4px}
@@ -400,8 +403,10 @@ body.dark .modal{background:rgba(0,0,0,.6)}
   .tbtn{padding:6px 9px;font-size:13px}
   .g-btn{padding:7px 9px}
   .g-btn span,.tbtn .lbl{display:none}
-  .fmtbar,.readbar{position:static}
-  .side{top:52px}
+  .fmtbar,.readbar{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-left:-2px;margin-right:-2px}
+  .fmtbar::-webkit-scrollbar,.readbar::-webkit-scrollbar{display:none}
+  .fmtbar button,.readbar button,.readbar label{flex:none}
+  .side{top:var(--top-h,52px)}
 }
 
 /* ---------- Impressão ---------- */
@@ -790,7 +795,7 @@ function renderHead(){
   const d=cur(), h=$('#head');
   if(mode==='edit'){
     h.innerHTML=`
-      <input class="h-title" data-h="title" placeholder="Título da ministração" value="${esc(d.title)}">
+      <textarea class="h-title auto nl" data-h="title" rows="1" placeholder="Título da ministração">${esc(d.title)}</textarea>
       <div class="h-meta">
         <label>Série<input data-h="serie" value="${esc(d.serie)}" placeholder="Nome da série"></label>
         <label>Data<input type="date" data-h="data" value="${esc(d.data)}"></label>
@@ -798,7 +803,7 @@ function renderHead(){
         <label>Texto-base<input data-h="base" value="${esc(d.base)}" placeholder="Ex.: Mateus 11:28-30"></label>
       </div>
       <label class="h-idea">Ideia central
-        <textarea data-h="ideia" rows="2" placeholder="Em uma frase: o que a igreja deve levar para casa?">${esc(d.ideia)}</textarea>
+        <textarea class="auto" data-h="ideia" rows="2" placeholder="Em uma frase: o que a igreja deve levar para casa?">${esc(d.ideia)}</textarea>
       </label>`;
   }else h.innerHTML=readHeadHTML(d);
 }
@@ -818,15 +823,15 @@ function tools(b){
 }
 function itemHTML(it){
   return `<li data-item="${it.id}" class="${it.d?'done':''}"><input type="checkbox" ${it.d?'checked':''}>
-    <input class="it-text" value="${esc(it.t)}" placeholder="Nova pendência… (Enter adiciona outra)"><button class="it-del" data-act="delitem" title="Remover">✕</button></li>`;
+    <textarea class="it-text auto nl" rows="1" placeholder="Nova pendência… (Enter adiciona outra)">${esc(it.t)}</textarea><button class="it-del" data-act="delitem" title="Remover">✕</button></li>`;
 }
 function editBlockHTML(b,n){
   let inner='';
   if(b.type==='section'){
     inner=`<div class="sec-row"><select data-f="kind">${Object.entries(KINDS).map(([k,v])=>`<option value="${k}" ${b.kind===k?'selected':''}>${v}</option>`).join('')}</select>
       ${b.kind==='ponto'?`<span class="sec-num">${n}</span>`:''}</div>
-      <input class="sec-title" data-f="title" value="${esc(b.title)}" placeholder="${b.kind==='ponto'?'Título do ponto':'Título (opcional)'}">
-      <textarea class="sec-sub" data-f="sub" rows="1" placeholder="Frase de apoio (opcional)">${esc(b.sub)}</textarea>`;
+      <textarea class="sec-title auto nl" data-f="title" rows="1" placeholder="${b.kind==='ponto'?'Título do ponto':'Título (opcional)'}">${esc(b.title)}</textarea>
+      <textarea class="sec-sub auto nl" data-f="sub" rows="1" placeholder="Frase de apoio (opcional)">${esc(b.sub)}</textarea>`;
   }else if(b.type==='text'){
     inner=`<div class="ed" contenteditable="true" data-f="html" data-ph="${PH.text}">${b.html||''}</div>`;
   }else if(b.type==='verse'){
@@ -891,8 +896,14 @@ function rerenderBlock(id){
 }
 /* Frase de apoio: quebra de linha automática e caixa que cresce com o texto */
 function fitSub(el){el.style.height='auto';el.style.height=el.scrollHeight+'px';}
-function fitSubs(){$$('#blocks .sec-sub').forEach(fitSub);}
+function fitSubs(){$$('textarea.auto').forEach(fitSub);}
+// Campos de uma linha só (títulos, pendências): sem Enter, quebras coladas viram espaço
+function noNewlines(el){ if(/\n/.test(el.value)){const pos=el.selectionStart;el.value=el.value.replace(/\s*\n+\s*/g,' ');el.setSelectionRange(pos,pos);} }
 window.addEventListener('resize',fitSubs);
+// Altura real da barra superior, para a barra de formatação grudar logo abaixo dela
+function setTopH(){const t=$('.topbar'); if(t)document.documentElement.style.setProperty('--top-h',t.offsetHeight+'px');}
+setTopH(); window.addEventListener('resize',setTopH);
+if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',fitSubs);
 
 /* ================= Render: lateral e painel ================= */
 function pendCount(d){let n=0;d.blocks.forEach(b=>{if(b.type==='checklist')b.items.forEach(i=>{if(!i.d&&i.t.trim())n++;});});return n;}
@@ -974,7 +985,7 @@ function render(){
   $('#paper').style.setProperty('--fs',state.view.fs);
   applyTheme();
   syncTimeInputs();
-  renderHead(); renderBlocks(); renderSidebar(); renderPanel();
+  renderHead(); renderBlocks(); renderSidebar(); renderPanel(); fitSubs();
 }
 
 /* ================= Ações ================= */
@@ -1004,13 +1015,14 @@ blocksEl.addEventListener('input',e=>{
   if(mode!=='edit')return;
   const el=e.target, bEl=el.closest('.block'); if(!bEl)return;
   const b=findBlock(bEl.dataset.id); if(!b)return;
+  if(el.classList.contains('nl'))noNewlines(el);
+  if(el.classList.contains('auto'))fitSub(el);
   if(el.classList.contains('it-text')){
     const it=b.items.find(i=>i.id===el.closest('[data-item]').dataset.item); it.t=el.value;
     const tot=b.items.filter(i=>i.t.trim()).length, ok=b.items.filter(i=>i.d&&i.t.trim()).length;
     bEl.querySelector('.ck-count').textContent=`${ok}/${tot}`; bEl.querySelector('.prog i').style.width=(tot?ok/tot*100:0)+'%';
   }else if(el.classList.contains('sec-sub')){
-    if(/\n/.test(el.value)){const pos=el.selectionStart;el.value=el.value.replace(/\s*\n+\s*/g,' ');el.setSelectionRange(pos,pos);}
-    b.sub=el.value; fitSub(el);
+    b.sub=el.value;
   }else if(el.dataset.f){
     if(el.isContentEditable){ if(!el.textContent.trim()&&!el.querySelector('img'))el.innerHTML=''; b[el.dataset.f]=cleanHTML(el.innerHTML); }
     else if(el.type!=='checkbox') b[el.dataset.f]=el.value;
@@ -1061,7 +1073,7 @@ document.addEventListener('click',e=>{ if(!e.target.closest('.ins'))$$('.ins.ope
 
 blocksEl.addEventListener('keydown',e=>{
   const el=e.target;
-  if(el.classList.contains('sec-sub')&&e.key==='Enter'){e.preventDefault();return;}
+  if(el.classList.contains('nl')&&!el.classList.contains('it-text')&&e.key==='Enter'){e.preventDefault();return;}
   if(el.classList.contains('it-text')){
     const b=findBlock(el.closest('.block').dataset.id), id=el.closest('[data-item]').dataset.item, idx=b.items.findIndex(x=>x.id===id);
     if(e.key==='Enter'){ e.preventDefault(); const it={id:uid(),t:'',d:false}; b.items.splice(idx+1,0,it); save(); rerenderBlock(b.id); $(`[data-item="${it.id}"] .it-text`).focus(); }
@@ -1094,7 +1106,8 @@ blocksEl.addEventListener('drop',e=>{
 blocksEl.addEventListener('dragend',()=>{dragId=null;$$('.block').forEach(x=>{x.draggable=false;x.classList.remove('dragging','drop-before','drop-after');});});
 
 /* Cabeçalho */
-$('#head').addEventListener('input',e=>{const k=e.target.dataset.h; if(!k)return; cur()[k]=e.target.value; save();});
+$('#head').addEventListener('input',e=>{const el=e.target,k=el.dataset.h; if(!k)return; if(el.classList.contains('nl'))noNewlines(el); if(el.classList.contains('auto'))fitSub(el); cur()[k]=el.value; save();});
+$('#head').addEventListener('keydown',e=>{ if(e.target.classList.contains('nl')&&e.key==='Enter')e.preventDefault(); });
 
 /* Barra de formatação */
 $('#fmtbar').addEventListener('mousedown',e=>{ if(e.target.closest('button'))e.preventDefault(); });
