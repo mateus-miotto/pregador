@@ -1,10 +1,10 @@
-/* Esboço de Ministração — service worker (funcionamento sem internet)
+/* Sal App — service worker (funcionamento sem internet)
    - Páginas: busca a versão mais nova na internet; sem internet, usa a guardada.
    - Ícones e manifesto: guardados no aparelho, atualizados em segundo plano.
    - Fontes do Google Fonts: guardadas na primeira vez que são usadas.
    - Google Drive e login do Google: nunca são guardados (sempre direto na internet).
    Ao publicar uma versão que mude este arquivo, troque o número em VERSION. */
-const VERSION = '1.9';
+const VERSION = '1.10';
 const CORE = 'core-' + VERSION;
 const FONTS = 'fonts-v1';
 const PRECACHE = [

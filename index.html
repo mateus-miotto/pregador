@@ -10,8 +10,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Esboços">
-<title>Esboço de Ministração</title>
+<meta name="apple-mobile-web-app-title" content="Sal App">
+<meta name="application-name" content="Sal App">
+<meta name="description" content="Sal App: prepare esboços de pregações e ministrações, pregue pelo modo Púlpito e salve no seu Google Drive.">
+<title>Sal App — Esboços de Ministração</title>
 <script>
 /* =====================================================================
    CONFIGURAÇÃO DO GOOGLE — cole aqui os 3 valores do Google Cloud
@@ -516,7 +518,7 @@ body.bible-open .panel{display:none}
 
 <header class="topbar">
   <button class="icon-btn" id="sideToggle" title="Meus esboços">☰</button>
-  <div class="brand"><svg class="bk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10 5.1 7 4.6 3.5 5.1v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5v-13C17 4.6 14 5.1 12 6.6z"/><path d="M12 6.6v13"/><path d="M16.3 8.2v5.2M14.6 9.9h3.4"/></svg><span>Esboço de <b>Ministração</b></span><span class="by">Desenvolvido por Mateus Miotto</span></div>
+  <div class="brand"><svg class="bk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10 5.1 7 4.6 3.5 5.1v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5v-13C17 4.6 14 5.1 12 6.6z"/><path d="M12 6.6v13"/><path d="M16.3 8.2v5.2M14.6 9.9h3.4"/></svg><span>Sal <b>App</b></span><span class="by">Desenvolvido por Mateus Miotto</span></div>
   <div class="seg" id="modeSeg">
     <button data-mode="edit" class="on">Editar</button>
     <button data-mode="read">Púlpito</button>
@@ -2125,7 +2127,7 @@ $('#bbAddDoc').onclick=bbAddToDoc; $('#bbAddTask').onclick=bbAddTask; $('#bbFav'
 $('#head').addEventListener('click',e=>{ if(e.target.closest('[data-bb-base]'))bibleOpen(cur().base); });
 
 /* ================= Aplicativo (PWA) ================= */
-const APP_VERSION='1.9'; $('#appVer').textContent=APP_VERSION;
+const APP_VERSION='1.10'; $('#appVer').textContent=APP_VERSION;
 // Funcionamento sem internet e aviso de nova versão
 let swUpdating=false;
 if('serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname))){

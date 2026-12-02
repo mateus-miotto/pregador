@@ -1,4 +1,4 @@
-# Esboço de Ministração
+# Sal App — Esboços de Ministração
 
 Ferramenta gratuita para montar esboços de pregações e ministrações.
 
@@ -8,7 +8,7 @@ Com ela você pode:
 - exportar para Word, PDF, texto ou uma versão para o celular;
 - salvar automaticamente no seu Google Drive.
 
-**Abrir:** https://mateus-miotto.github.io/pregador/
+**Abrir:** https://sal-apps.github.io/
 
 Os esboços de cada pessoa ficam no navegador dela e no Google Drive dela. Este site não guarda nenhum conteúdo.
 Veja a [política de privacidade](privacidade.html).

@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Esboço de Ministração",
-  "short_name": "Esboços",
+  "name": "Sal App — Esboços de Ministração",
+  "short_name": "Sal App",
   "description": "Prepare esboços de pregações e ministrações, pregue pelo modo Púlpito e salve no seu Google Drive.",
   "lang": "pt-BR",
   "start_url": "./",
