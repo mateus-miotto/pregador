@@ -135,6 +135,12 @@ details.menu summary::-webkit-details-marker{display:none}
 
 /* ---------- Papel ---------- */
 .main{min-width:0}
+.page-view{grid-column:2 / -1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.page-view[hidden]{display:none}
+.pv-bar{display:flex;gap:8px}
+#pageFrame{width:100%;height:calc(100vh - var(--top-h,56px) - 90px);min-height:420px;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper)}
+body.page-open .main,body.page-open .panel,body.page-open .bible{display:none!important}
+@media (max-width:760px){.page-view{padding:8px}#pageFrame{height:calc(100dvh - var(--top-h,52px) - 70px)}}
 .paper{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 10px 30px rgba(70,50,20,.07);
   padding:40px 56px 48px;max-width:860px;margin:0 auto}
 .fmtbar,.readbar{position:sticky;top:calc(var(--top-h,56px) + 6px);z-index:20;display:flex;flex-wrap:wrap;gap:4px;align-items:center;
@@ -149,7 +155,7 @@ details.menu summary::-webkit-details-marker{display:none}
 
 /* Cabeçalho */
 textarea.auto{display:block;resize:none;overflow:hidden;white-space:pre-wrap;overflow-wrap:break-word;color:var(--ink)}
-.h-title{width:100%;border:0;background:none;font-family:var(--serif);font-size:34px;line-height:1.15;padding:4px 0;outline:none}
+.h-title{width:100%;border:0;background:none;font-family:var(--serif);font-size:34px;font-weight:700;line-height:1.15;padding:4px 0;outline:none}
 .h-title::placeholder{color:var(--ph)}
 .h-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0 12px}
 .h-meta label,.h-idea{display:block;font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
@@ -540,7 +546,7 @@ body.bible-open .panel{display:none}
   <input type="file" id="importFile" accept=".json,application/json" hidden>
 </header>
 
-<div class="upd" id="updBar" hidden><span>✨ Nova versão disponível · <a href="novidades.html" target="_blank" rel="noopener" style="color:inherit">ver novidades</a></span><button id="updBtn">Atualizar</button></div>
+<div class="upd" id="updBar" hidden><span>✨ Nova versão disponível · <a href="#novidades" style="color:inherit">ver novidades</a></span><button id="updBtn">Atualizar</button></div>
 
 <div class="modal" id="gModal" hidden>
   <div class="modal-box">
@@ -561,10 +567,11 @@ body.bible-open .panel{display:none}
       <button class="sb-col" id="sbCollapse" title="Recolher a barra lateral">«</button>
     </div>
     <nav class="sb-nav">
+      <a href="#inicio" data-page="inicio" title="Início"><span class="ic">🏠</span><span class="tx">Início</span></a>
       <a href="#" class="on" id="navDocs" title="Esboços"><span class="ic">📝</span><span class="tx">Esboços</span></a>
-      <a href="ajuda.html" target="_blank" rel="noopener" title="Como usar"><span class="ic">❓</span><span class="tx">Como usar</span></a>
-      <a href="privacidade.html" target="_blank" rel="noopener" title="Privacidade"><span class="ic">🔒</span><span class="tx">Privacidade</span></a>
-      <a href="novidades.html" target="_blank" rel="noopener" title="Novidades"><span class="ic">🆕</span><span class="tx">Novidades</span></a>
+      <a href="#ajuda" data-page="ajuda" title="Como usar"><span class="ic">❓</span><span class="tx">Como usar</span></a>
+      <a href="#privacidade" data-page="privacidade" title="Privacidade"><span class="ic">🔒</span><span class="tx">Privacidade</span></a>
+      <a href="#novidades" data-page="novidades" title="Novidades"><span class="ic">🆕</span><span class="tx">Novidades</span></a>
       <a href="#" id="navInstall" title="Instalar aplicativo" hidden><span class="ic">📲</span><span class="tx">Instalar aplicativo</span></a>
     </nav>
     <details class="sb-sec" id="secDocs" open>
@@ -624,15 +631,20 @@ body.bible-open .panel{display:none}
       </div>
     </details>
     <details class="sb-sec" id="secBackup">
-      <summary title="Backup"><span class="ic">🗂</span><span class="tx">Backup</span><span class="chev">›</span></summary>
+      <summary title="Backup"><span class="ic">📦</span><span class="tx">Backup</span><span class="chev">›</span></summary>
       <div class="sb-body">
       <button id="exportAll">⬇ Exportar backup (.json)</button>
       <button id="importBtn">⬆ Importar backup (.json)</button>
       </div>
     </details>
-    <div class="sb-foot tx">Desenvolvido por Mateus Miotto<br><a href="novidades.html" target="_blank" rel="noopener" id="verLink">Versão <span id="appVer"></span></a></div>
+    <div class="sb-foot tx">Desenvolvido por Mateus Miotto<br><a href="#novidades" id="verLink">Versão <span id="appVer"></span></a></div>
    </div>
   </aside>
+
+  <section class="page-view" id="pageView" hidden>
+    <div class="pv-bar"><button class="btn" id="pvBack">← Voltar aos esboços</button></div>
+    <iframe id="pageFrame" title="Página do Sal App"></iframe>
+  </section>
 
   <main class="main">
     <div class="fs-bar g-bar" id="gBar" hidden><span id="gBarText"></span><button class="btn primary" id="gBarBtn">Entrar</button></div>
@@ -895,7 +907,7 @@ function cleanState(st){
   st.view.notes=!!st.view.notes; st.view.tasks=!!st.view.tasks;
   st.view.fs=Math.min(1.8,Math.max(.8,+st.view.fs||1));
   st.favs=(Array.isArray(st.favs)?st.favs:[]).filter(f=>f&&typeof f==='object'&&okId(f.id)&&/^[A-Z0-9]{3}$/.test(f.book)).map(f=>({id:f.id,src:str(f.src).slice(0,20),book:f.book,ch:Math.max(1,+f.ch|0),vs:(Array.isArray(f.vs)?f.vs:[]).map(n=>+n|0).filter(n=>n>0).slice(0,200),ref:str(f.ref).slice(0,80),text:str(f.text).slice(0,4000),at:+f.at||0})).slice(0,500);
-  if(!FONTS[st.view.font])st.view.font='tema';
+  if(!FONTS[st.view.font])st.view.font='source';
   if(!THEMES[st.view.theme])st.view.theme='elegante';
   if(!THEMES[st.view.theme].pals[st.view.pal])st.view.pal=Object.keys(THEMES[st.view.theme].pals)[0];
   if(!okId(st.cur))st.cur=null;
@@ -903,7 +915,11 @@ function cleanState(st){
 }
 let state=cleanState(load()||{docs:[],cur:null,view:{notes:true,tasks:false,fs:1}});
 state.view=Object.assign({notes:true,tasks:false,fs:1},state.view||{});
-if(!state.docs.length){const d=newDoc();state.docs.push(d);state.cur=d.id;}
+const FIRST_RUN=!load();
+// Esboço de exemplo mostrado a quem abre o Sal App pela primeira vez
+const EXAMPLE_DOC=()=>cleanDoc(Object.assign(JSON.parse(JSON.stringify(EXAMPLE_SRC)),{updated:Date.now()}));
+const EXAMPLE_SRC={"id": "exemplo-sal-app", "title": "Sabedoria em meio às Provações (exemplo)", "serie": "Esboço de exemplo", "data": "2026-11-29", "local": "Culto de Domingo", "base": "Tiago 1:5-8", "ideia": "Deus está disposto a dar sabedoria de forma abundante a aquele reconhece sua dependência Dele.", "blocks": [{"id": "exemplo-aviso", "type": "note", "color": "yellow", "html": "📌 <b>Este é um esboço de exemplo</b> para você conhecer o Sal App: seções, versículos, anotações coloridas e pendências. Explore, use no modo Púlpito, edite à vontade ou exclua quando quiser (botão <b>Excluir</b> na barra lateral)."}, {"id": "oej50vhm8d", "type": "verse", "ref": "Tiago 1:5-8", "ver": "NVI", "html": "⁵ Se algum de vocês tem <span style=\"font-weight: bold;\">falta de sabedoria</span>, <span style=\"font-weight: bold;\">peça-a a Deus</span>, <span style=\"font-weight: bold;\">que a todos dá generosamente</span> sem reprovar ninguém, e lhe será concedida.<span style=\"background-color: initial;\">⁶ <span style=\"font-weight: bold;\">Peça-a, porém, com fé, sem duvidar</span>, pois <span style=\"font-weight: bold;\">aquele que duvida é semelhante à onda do mar, levada e agitada pelo vento</span>.</span><span style=\"background-color: initial;\">⁷ <span style=\"font-weight: bold;\">Portanto, não pense tal pessoa que receberá coisa alguma do Senhor,</span></span><span style=\"background-color: initial; font-weight: bold;\">⁸ uma vez que tem mente dividida e é instável em tudo o que faz.</span>"}, {"id": "d8cdx5rrwj", "type": "note", "html": "Deus tem sabedoria em abundância, que está disponível para os que pedem a Ele.", "color": "blue"}, {"id": "jpninozqph", "type": "section", "kind": "intro", "title": "Para que precisamos de sabedoria?", "sub": ""}, {"id": "nzrhkczqph", "type": "text", "html": "<div>Nossa vida é feita de estações, e nessas estações temos tempos bons, mas também tempos difíceis de provação.</div><div><br></div><div>No texto de Tiago 1:2-4 mostra que as provações devem ser motivo de alegria para nós, pois elas tem o objetivo de nos tornarmos íntegros e perfeitos (aos olhos de Deus).</div><div><br></div><div>Tiago nos fala sobre provações, e logo chama atenção para algo curioso.</div><div>Ele diz: <span style=\"font-weight: bold;\">se algum de vocês tem falta de sabedoria, peça-a a Deus. </span></div><div><br></div><div><span style=\"color: rgb(179, 38, 30);\">É muito fácil ser constante quando tudo da certo ou está fácil, mas a sabedoria é necessária principalmente nos momentos difíceis.</span></div><div><span style=\"font-weight: bold;\"><br></span></div><div>A sabedoria que esta aqui destacada não é a sabedoria filosófica, mas um entendimento e habilidades que precisamos para levar uma vida que glorifique a Deus. A sabedoria citada na bíblia sempre tem esse objetivo: <span style=\"font-weight: bold;\">fazer a vontade de Deus e dar glória a Deus.</span></div><div><br></div><div>Muitas vezes esta sabedoria é entendida como algo para se \"dar bem\", o que pode gerar um choque, pois a sabedoria do evangelho é diferente da sabedoria do mundo.</div><div><br></div><div>A sabedoria do alto deve ser colocada em prática para que o cristão:</div><div><ul><li>Seja alegre nas provações</li><li>Seja submisso nas provações</li></ul><div>A sabedoria nos leva a sermos constantes e permanecer mesmo em tempos difíceis, para isso vamos ver alguns x pontos sobre como sermos constantes em meio às provações.</div></div>"}, {"id": "santcfzqph", "type": "section", "kind": "ponto", "title": "Sabedoria é para os fracos", "sub": ""}, {"id": "re6m16zqph", "type": "text", "html": "<span style=\"color: rgb(179, 38, 30);\">Como pedir sabedoria sem reconhecer que precisamos?</span><div>Muitas vezes, em meio a provações tentamos resolver de nossa forma, esgotamos nossas possibilidades, reclamamos, xingamos e nos frustramos. Chegamos a um estado de cegueira, onde não vemos solução e muitas vezes não queremos pedir ajuda.</div><div><br></div><div>No trabalho, em situações familiares, nos achamos autosuficientes e não pedimos sabedoria nas ações mais simples. </div>"}, {"id": "ydybmtal9f", "type": "verse", "ref": "Mateus 5:3", "ver": "NVI", "html": "³ \"Bem-aventurados os pobres em espírito, pois deles é o reino dos céus."}, {"id": "xo6knab0lh", "type": "text", "html": "Bem-aventurado: feliz, bem estar concedido por Deus<div>humildes em espírito, pobres em espírito: <span style=\"color: rgb(179, 38, 30); text-decoration-line: underline;\">oposto à autossuficiência. Profunda humildade de reconhecer falência espiritual daquele que se afasta de Deus, aqueles que estão conscientes da sua perdição sem a graça de Deus.</span></div>"}, {"id": "dts4iyzqph", "type": "note", "html": "Falar do acontecimento da porta trancada no serviço, achando que estávamos presos, mas a porta do lado estava aberta.", "color": "green"}, {"id": "itfh49nf73", "type": "note", "html": "Falar de exemplo no serviço: tentar varias formas, maneiras, e então cair em si e pedir ajuda para Deus, e então conseguir resolver rapidamente com a sabedoria do alto.", "color": "green"}, {"id": "3xfui0zqph", "type": "section", "kind": "ponto", "title": "É necessário pedir", "sub": "Tiago 1:5 ...peça-a a Deus, que a todos dá generosamente sem reprovar ninguém, e lhe será concedida."}, {"id": "9ctz6jzqph", "type": "text", "html": "Deus dá entendimento à todos que reconhecem precisar e pedem a Ele<div>Pedir a Deus é uma ordem que faz parte da vida de oração de um Cristão.</div><div><span style=\"color: rgb(179, 38, 30);\">Quem não tem vida de oração, não tem sabedoria do alto, pois dificilmente depende de Deus ou pede sabedoria para Deus.</span></div><div>As provações vem com finalidade de moldar nosso caráter e nos tornarmos maduros na fé.</div><div>Quando oramos, pedimos sabedoria e ela é concedida, mesmo que de modo imperceptivel.</div>"}, {"id": "earn6qp09h", "type": "note", "html": "As provações tem como finalidade nos tornarmos mais dependentes de Deus, para nos mostrar que somos incapazes.", "color": "blue"}, {"id": "gcei1up3ek", "type": "text", "html": "A palavra diz que Deus dá sabedoria<span style=\"font-weight: bold; color: rgb(179, 38, 30);\"> generosamente</span> e <span style=\"font-weight: bold; color: rgb(179, 38, 30);\">sem reprovar ninguém</span>, ou seja, todos tem a mesma condição, a partir do momento que reconhecem sua dependência de Deus. <div><br></div><div>Ninguém tem mais condições ou favorecimento, a chave é a dependência e humildade diante de Deus.</div>"}, {"id": "x1178yzqph", "type": "section", "kind": "ponto", "title": "Peça sabendo quem é Deus", "sub": "Tiago 1:6 Peça-a, porém, com fé, sem duvidar, pois aquele que duvida é semelhante à onda do mar, levada e agitada pelo vento"}, {"id": "ryusjazqph", "type": "text", "html": "A oração deve ser feita com uma confiança sabendo que Deus é soberano.<div>Há pessoas que oram já duvidando de Deus...</div><div>Duvidar: indecisão mental ou conflito dentro de si mesmo.</div><div>Muitas vezes Deus responde aquilo que a pessoa não quer como sabedoria, então ela duvida, e vai pedir para outro pra ver se Deus muda de idéia.</div><div><br></div><div>Quem duvida que Deus responde e duvida do conselho Dele é inconstante como uma onda do mar. A pessoa que duvida da capacidade de Deus dar sabedoria é como o mar revolto e agitado, nunca consegue se acalmar e descansar</div><div><br></div><div>Agitada, impelida pelo vento, ou seja, a pessoa é jogada em varias direções por diferentes crenças e opiniões, e duvida que Deus pode dar uma saída ou entendimento para aquela situação.</div>"}, {"id": "noznbr5s34", "type": "section", "kind": "ponto", "title": "Sua mente não pode estar dividida", "sub": "Tiago 5:7 Portanto, não pense tal pessoa que receberá coisa alguma do Senhor,⁸ uma vez que tem mente dividida e é instável em tudo o que faz"}, {"id": "2eoojd60xb", "type": "text", "html": "<div>Deus nos mostra através de Tiago que quem tem a mente dividida acaba sendo instável em tudo.</div><div>Mente &gt; Coração &gt; O que controla, impulsiona</div><div><ul><li>A pessoa quer Deus mas quer as coisas que o mundo oferece</li><li>A pessoa quer relacionamento com Deus mas vive se alimentando de coisas que não edificam</li><li>Ouve louvor e depois musica que fala de traição e coisas ruins</li><li>Adora a Deus na igreja mas esquece Ele durante a semana</li><li>Le a bíblia mas não abre mão de objetos, bebidas e vícios, séries</li><li>Quer agradar a Deus e quer agradar o mundo</li><li>Age conforme é mais conveniente ou confortavel</li></ul></div><div><br></div><div><span style=\"color: rgb(179, 38, 30); font-weight: bold;\">Mente dividida é alguém que em certas ocasiões crê em Deus, mas em outras não confia Nele, e por conta disso nada recebe.</span></div><div><ul><li><span style=\"color: rgb(179, 38, 30); font-weight: bold;\">Quem permanece em Deus e não divide a sua mente, assim tem um ponto onde se firma fielmente: Deus</span></li><li><span style=\"color: rgb(179, 38, 30); font-weight: bold;\">Quem está dividido, quando há provações, duvida de Deus e age como se ele estivesse fora do controle.</span></li></ul></div><div><span style=\"color: rgb(179, 38, 30); font-weight: bold;\">A mente dividida gera duvidas, medo e nos afasta de Deus. Mas Deus quer nossa mente limpa e com o foco na palavra Dele, na vontade Dele.</span></div>"}, {"id": "wcuqfbzqph", "type": "section", "kind": "conclusao", "title": "Decida confiar hoje", "sub": ""}, {"id": "66ggtfzqph", "type": "text", "html": "Deus não precisa de pessoas fortes, preparadas e que não falham.<div>Deus procura pessoas que reconhecem sua pequenês e são dependentes Dele.</div><div><br></div><div>No reino de Deus a lógica é o inverso do mundo. Quanto mais maduros somos, mais dependentes de Deus e da sabedoria Dele somos.</div><div><br></div><div>Paulo iniciou seu ministério dizendo que dos apóstolos era o menor</div><div>Depois disse, que dos cristãos era o pior</div><div>E ao fim de sua jornada disse: dos pecadores sou o pior</div><div><br></div><div>Aqui, Paulo, em sua maturidade, reconheceu que era pequeno, e quão grande e bom Deus é.</div><div><br></div><div>Precisamos reconhecer hoje:</div><div><ul><li>A sabedoria é para os fracos</li><li>É necessário pedir sabedoria, vida de oração</li><li>Peça sabendo que Deus é Deus e Ele te responde</li><li>Sua mente/coração não pode estar dividida</li></ul></div>"}, {"id": "w5ztedzqph", "type": "section", "kind": "aplicacao", "title": "", "sub": ""}, {"id": "y2f8pqzqph", "type": "text", "html": "Em seu dia a dia:<div><ul><li>Peça sabedoria de Deus ao tomar decisões</li><li>Peça com fé, sabendo que Ele é Deus</li><li>Nessa semana pense e veja o que está dividindo seu coração com Deus e tome ações.</li></ul></div>"}, {"id": "ci935nzqph", "type": "checklist", "title": "Pendências", "items": [{"id": "esmwd2zqph", "t": "Impelido > Forçado a fazer algo; coagido, constrangido, obrigado, recebeu impulso, forçado", "d": true}, {"id": "rmoroozqph", "t": "Instável > inconstante", "d": true}, {"id": "blquvuzqph", "t": "Sabedoria: entendimento e habilidades praticas para levar uma vida que glorifica a Deus. Não é sabedoria filosófica, é a vontade de Deus contida na sua palavra. Devem ser colocados em prática, para que o cristão seja alegre e submisso nas provações.", "d": true}, {"id": "tk1s7jmwsg", "t": "Fala depois de falar dos benefícios das provações.", "d": true}]}, {"id": "v40b3tzedk", "type": "note", "html": "Aviso no final do culto sobre a campanha de 40 dias com Jesus", "color": "pink"}]};
+if(!state.docs.length){const d=FIRST_RUN?EXAMPLE_DOC():newDoc();state.docs.push(d);state.cur=d.id;}
 let mode='edit', dragId=null, saveT=null;
 const fs={handle:null,state:'none',t:null,writing:false,pending:false}; // state: none | ok | perm | missing
 const cur=()=>state.docs.find(d=>d.id===state.cur)||state.docs[0];
@@ -1290,7 +1306,7 @@ function setCollapsed(v){ document.body.classList.toggle('sb-collapsed',v); try{
 try{ if(localStorage.getItem(SBKEY)==='1')setCollapsed(true); }catch(_){}
 $('#sideToggle').onclick=()=>{ if(isMobile())document.body.classList.toggle('side-open'); else setCollapsed(!document.body.classList.contains('sb-collapsed')); };
 $('#sbCollapse').onclick=()=>{ if(isMobile())document.body.classList.remove('side-open'); else setCollapsed(!document.body.classList.contains('sb-collapsed')); };
-$('#navDocs').onclick=e=>{ e.preventDefault(); const d=$('#secDocs'); if(document.body.classList.contains('sb-collapsed'))setCollapsed(false); d.open=true; $('#search').focus(); };
+$('#navDocs').onclick=e=>{ e.preventDefault(); hidePage(); const d=$('#secDocs'); if(document.body.classList.contains('sb-collapsed'))setCollapsed(false); d.open=true; $('#search').focus(); };
 // Com a barra recolhida, clicar num ícone abre a barra já na seção escolhida
 $$('.sb-sec > summary').forEach(sm=>sm.addEventListener('click',e=>{
   if(document.body.classList.contains('sb-collapsed')&&!isMobile()){ e.preventDefault(); setCollapsed(false); sm.parentElement.open=true; }
@@ -2245,8 +2261,30 @@ $('#bbAttr').addEventListener('click',e=>{ const b=e.target.closest('[data-dl]')
 $('#bbAddDoc').onclick=bbAddToDoc; $('#bbAddTask').onclick=bbAddTask; $('#bbFav').onclick=bbFav; $('#bbCopy').onclick=bbCopy;
 $('#head').addEventListener('click',e=>{ if(e.target.closest('[data-bb-base]'))bibleOpen(cur().base); });
 
+/* ================= Páginas dentro do app (Início, Como usar, ...) ================= */
+const PAGES={inicio:'inicio.html',ajuda:'ajuda.html',privacidade:'privacidade.html',novidades:'novidades.html'};
+function route(){
+  const [p,anchor]=decodeURIComponent(location.hash.slice(1)).split('/');
+  const on=!!PAGES[p];
+  document.body.classList.toggle('page-open',on); $('#pageView').hidden=!on;
+  $$('.sb-nav a').forEach(a=>a.classList.toggle('on',on?a.dataset.page===p:a.id==='navDocs'));
+  if(!on)return;
+  const fr=$('#pageFrame'), url=PAGES[p]+(anchor?'#'+anchor:'');
+  if(fr.dataset.url!==url){ fr.dataset.url=url; fr.src=url; }
+  document.body.classList.remove('side-open'); window.scrollTo(0,0);
+}
+function hidePage(){ if(!document.body.classList.contains('page-open'))return; history.pushState(null,'',location.pathname+location.search); route(); }
+window.salHidePage=hidePage;
+window.addEventListener('hashchange',route);
+$('#pvBack').onclick=hidePage;
+$('#docList').addEventListener('click',e=>{ if(e.target.closest('[data-doc]'))hidePage(); });
+$('#newDoc').addEventListener('click',hidePage);
+$('#bibleBtn').addEventListener('click',hidePage);
+try{ if(FIRST_RUN&&!location.hash&&!localStorage.getItem('sal-inicio-visto'))history.replaceState(null,'','#inicio'); localStorage.setItem('sal-inicio-visto','1'); }catch(_){}
+route();
+
 /* ================= Aplicativo (PWA) ================= */
-const APP_VERSION='1.11'; $('#appVer').textContent=APP_VERSION;
+const APP_VERSION='1.12'; $('#appVer').textContent=APP_VERSION;
 // Funcionamento sem internet e aviso de nova versão
 let swUpdating=false;
 if('serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname))){
@@ -2266,6 +2304,7 @@ let installEvt=null;
 if(!isStandalone()&&isIOS)$('#navInstall').hidden=false;   // no iPhone o botão leva às instruções
 window.addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); installEvt=e; if(!isStandalone())$('#navInstall').hidden=false; });
 window.addEventListener('appinstalled',()=>{ installEvt=null; $('#navInstall').hidden=true; setStatus('Aplicativo instalado ✓'); });
+window.salCanInstall=()=>!$('#navInstall').hidden; window.salInstall=()=>$('#navInstall').click();
 $('#navInstall').onclick=async e=>{
   e.preventDefault();
   if(installEvt){ installEvt.prompt(); try{await installEvt.userChoice;}catch(_){} installEvt=null; $('#navInstall').hidden=true; }

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2a251f">
+<title>Início — Sal App</title>
+<style>
+:root{--bg:#eee8db;--paper:#fffdf8;--ink:#2a251f;--muted:#7c7266;--line:#e4dac7;--gold:#b08a3e;--gold-deep:#86672a;--soft:#f5ead0;--tint:#f8f3e8;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#171512;--paper:#221f1b;--ink:#ece4d6;--muted:#a99f90;--line:#38332c;--gold:#c9a45a;--gold-deep:#d9b46a;--soft:#3a3122;--tint:#2a2621}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6}
+header{background:#2a251f;color:#f4ecdc;padding:14px 20px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+header svg{width:22px;height:22px;color:#f7e3a0;flex:none}
+header .t{font-family:var(--serif);font-size:18px}
+header .t b{color:#f7e3a0;font-weight:normal}
+header a{margin-left:auto;color:#f4ecdc;text-decoration:none;border:1px solid rgba(255,255,255,.2);border-radius:7px;padding:6px 12px;font-size:14px;white-space:nowrap}
+header a:hover{background:rgba(255,255,255,.1)}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 20px 60px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;align-items:start}
+nav{position:sticky;top:76px;font-size:14px}
+nav b{display:block;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+nav a{display:block;color:var(--ink);text-decoration:none;padding:5px 10px;border-radius:7px}
+nav a:hover{background:var(--tint)}
+main{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:36px 44px 48px}
+h1{font-family:var(--serif);font-weight:normal;font-size:34px;line-height:1.2;margin:0 0 6px}
+.lead{color:var(--muted);margin:0 0 8px;font-size:17px}
+h2{font-family:var(--serif);font-weight:normal;font-size:25px;margin:44px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line);scroll-margin-top:80px}
+h3{font-size:16px;margin:22px 0 6px;color:var(--gold-deep)}
+p{margin:8px 0}
+ul,ol{padding-left:22px;margin:8px 0}
+li{margin:4px 0}
+kbd{font-family:var(--sans);font-size:13px;background:var(--tint);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px}
+code{background:var(--soft);padding:1px 6px;border-radius:4px;font-size:14px}
+.box{background:var(--soft);border-left:4px solid var(--gold);border-radius:4px 10px 10px 4px;padding:12px 16px;margin:14px 0}
+.box.warn{background:#fbe9d0;border-left-color:#d9902b;color:#2a251f}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.nw,.nw td:first-child{white-space:nowrap}
+th{font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);font-weight:600}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding-left:40px;margin:12px 0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:40px;font-weight:300}
+footer a{color:var(--muted)}
+main a{color:var(--gold-deep)}
+@media (max-width:860px){.wrap{grid-template-columns:1fr;padding:14px 12px 40px}nav{position:static;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px}main{padding:24px 18px 32px}h1{font-size:28px}header .t{font-size:16px}}
+
+.ver{border:1px solid var(--line);border-radius:12px;padding:18px 22px 14px;margin:18px 0;background:var(--paper)}
+.ver.cur{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.ver h2{border:0;margin:0;padding:0;font-size:22px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.ver h2 .n{font-family:var(--sans);font-size:13px;font-weight:700;color:#fff;background:var(--gold);border-radius:12px;padding:2px 10px}
+.ver h2 .d{font-family:var(--sans);font-size:13px;color:var(--muted)}
+.ver h2 .tag{font-family:var(--sans);font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:var(--gold-deep);border:1px solid var(--gold);border-radius:10px;padding:1px 8px}
+.ver h3{margin:14px 0 4px;font-size:13px;letter-spacing:.8px;text-transform:uppercase}
+.ver ul{margin:4px 0 6px}
+.wrap.one{grid-template-columns:minmax(0,820px);justify-content:center}
+.embed header{display:none}.embed .wrap{padding-top:16px}.embed nav{top:12px}.embed .back{display:none}
+.embed header{display:none}.embed .wrap{padding-top:16px}
+.hero{text-align:center;padding:8px 0 6px}
+.hero svg{width:46px;height:46px;color:var(--gold)}
+.hero h1{margin-top:6px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:22px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--tint)}
+.card h3{margin:0 0 6px;font-size:15px;color:var(--gold-deep)}
+.card p{margin:0;font-size:15px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:26px 0 6px}
+.acts a,.acts button{font:inherit;font-size:15px;text-decoration:none;border-radius:10px;padding:10px 18px;border:1px solid var(--gold);color:var(--gold-deep);background:transparent;cursor:pointer}
+.acts .pri{background:var(--gold);color:#fff}
+</style>
+<script src="embed.js"></script>
+</head>
+<body>
+<header>
+  <span class="t">Sal <b>App</b> · Início</span>
+  <a href="./">Abrir o editor →</a>
+</header>
+<div class="wrap one">
+  <main>
+    <div class="hero">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10 5.1 7 4.6 3.5 5.1v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5v-13C17 4.6 14 5.1 12 6.6z"/><path d="M12 6.6v13"/></svg>
+      <h1>Bem-vindo ao Sal App</h1>
+      <p class="lead">Uma ferramenta gratuita para preparar esboços de pregações, estudos e ministrações, do estudo ao púlpito.</p>
+    </div>
+
+    <h2>Por que o Sal App existe</h2>
+    <p>O nome vem de Mateus 5:13, onde Jesus chama seus discípulos de <b>sal da terra</b>. O sal dá sabor e preserva. É isso que queremos para cada mensagem preparada aqui.</p>
+    <p>O objetivo do Sal App é ajudar pregadores, líderes de pequenos grupos, professores de escola bíblica e todos que compartilham a Palavra a <b>organizar a mensagem com clareza</b>: texto-base, ideia central, pontos, versículos, ilustrações, aplicação e pendências de estudo, tudo num só lugar.</p>
+
+    <div class="cards">
+      <div class="card"><h3>📖 A essência da Palavra</h3><p>A ferramenta organiza, mas a mensagem vem das Escrituras. Nosso desejo é que a essência da Palavra seja mantida: o texto bíblico no centro, interpretado com fidelidade, preparado em oração e na dependência do Espírito Santo.</p></div>
+      <div class="card"><h3>🤝 Ajuda mútua</h3><p>Ninguém prepara uma mensagem sozinho. Compartilhe seus esboços, peça a um irmão para revisar, troque ideias com quem também ministra. O Sal App é gratuito e foi feito para servir a igreja, e sugestões são sempre bem-vindas.</p></div>
+      <div class="card"><h3>🧂 Simples e seu</h3><p>Seus esboços ficam no seu aparelho e, se quiser, no seu Google Drive. Funciona no computador e no celular, até sem internet, e tem o modo Púlpito para pregar direto pela tela.</p></div>
+    </div>
+
+    <h2>Para começar</h2>
+    <ol class="steps">
+      <li><b>Veja o esboço de exemplo.</b> Na primeira vez, o Sal App já traz o esboço "Sabedoria em meio às Provações" para você conhecer seções, versículos, anotações e pendências. Pode editar ou excluir à vontade.</li>
+      <li><b>Instale o aplicativo.</b> Instalado, o Sal App ganha um ícone na tela inicial, abre em tela cheia e funciona sem internet. É a melhor forma de usar, principalmente no celular. <span id="instHint"></span></li>
+      <li><b>Entre com sua conta Google</b> (opcional) para salvar no seu Drive e ter os esboços em todos os aparelhos.</li>
+      <li><b>Consulte o <a href="ajuda.html">Como usar</a></b> sempre que tiver dúvida. Lá estão todos os recursos, atalhos e soluções para problemas comuns.</li>
+    </ol>
+
+    <div class="acts">
+      <a class="pri" href="./">📝 Abrir meus esboços</a>
+      <button id="instBtn" hidden>📲 Instalar o aplicativo</button>
+      <a href="ajuda.html">❓ Como usar</a>
+    </div>
+
+    <footer><a href="novidades.html">Novidades</a> · <a href="privacidade.html">Privacidade</a> · Suporte: <a href="mailto:suportesalapp@gmail.com">suportesalapp@gmail.com</a></footer>
+  </main>
+</div>
+<script>
+(function(){
+  var t=null; try{ if(window.top!==window&&window.top.salCanInstall)t=window.top; }catch(e){}
+  var btn=document.getElementById('instBtn'), hint=document.getElementById('instHint');
+  var standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  if(standalone){ hint.textContent='(Você já está usando o aplicativo instalado.)'; return; }
+  if(t&&t.salCanInstall()){ btn.hidden=false; btn.onclick=function(){t.salInstall();}; }
+  else hint.innerHTML='Veja como em <a href="ajuda.html#instalar">Instalar como aplicativo</a>.';
+})();
+</script>
+</body>
+</html>

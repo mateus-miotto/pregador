@@ -4,11 +4,11 @@
    - Fontes do Google Fonts: guardadas na primeira vez que são usadas.
    - Google Drive e login do Google: nunca são guardados (sempre direto na internet).
    Ao publicar uma versão que mude este arquivo, troque o número em VERSION. */
-const VERSION = '1.11';
+const VERSION = '1.12';
 const CORE = 'core-' + VERSION;
 const FONTS = 'fonts-v1';
 const PRECACHE = [
-  './', './index.html', './ajuda.html', './privacidade.html', './novidades.html', './manifest.webmanifest',
+  './', './index.html', './inicio.html', './embed.js', './ajuda.html', './privacidade.html', './novidades.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png',
   './icons/apple-touch-icon.png', './icons/favicon-32.png'
 ];
