@@ -4,7 +4,7 @@
    - Fontes do Google Fonts: guardadas na primeira vez que são usadas.
    - Google Drive e login do Google: nunca são guardados (sempre direto na internet).
    Ao publicar uma versão que mude este arquivo, troque o número em VERSION. */
-const VERSION = '1.12';
+const VERSION = '1.13';
 const CORE = 'core-' + VERSION;
 const FONTS = 'fonts-v1';
 const PRECACHE = [
@@ -49,7 +49,7 @@ self.addEventListener('fetch', e => {
   if (url.origin !== self.location.origin) return;
 
   // Páginas: internet primeiro, cópia guardada se estiver sem internet
-  if (req.mode === 'navigate' || req.destination === 'document') {
+  if (req.mode === 'navigate' || req.destination === 'document' || req.destination === 'iframe' || /\.html$|\/embed\.js$/.test(url.pathname)) {
     e.respondWith(
       fetch(req).then(res => {
         if (res.ok) { const copy = res.clone(); caches.open(CORE).then(c => c.put(req, copy)); }
