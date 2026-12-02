@@ -2070,7 +2070,7 @@ async function loadBook(src,book){
 // Aviso de copyright sempre atualizado pela API (cai no texto fixo se estiver sem internet)
 async function yvCopyright(src){
   const S=BIBLE_SRC[src]; if(!S.yv||S.copyTxt!==undefined)return;
-  S.copyTxt=''; try{ const j=await yvFetch('bibles/'+S.yv); const t=String(j.copyright||'').split('\n').slice(0,3).join('\n'); if(t){S.copyTxt=t; if(BB.src===src)$('#bbAttr').innerHTML=bbFootHTML();} }catch(_){S.copyTxt=undefined;}
+  S.copyTxt=''; try{ const j=await yvFetch('bibles/'+S.yv); const L=String(j.copyright||'').split('\n').map(x=>x.trim()).filter(Boolean); const t=(L.length>1&&L.length%2===0?L.slice(0,L.length/2):L).join('\n'); // só o bloco em português if(t){S.copyTxt=t; if(BB.src===src)$('#bbAttr').innerHTML=bbFootHTML();} }catch(_){S.copyTxt=undefined;}
 }
 let DL=null; // download em andamento: {src,done,total}
 function bbFootHTML(){
