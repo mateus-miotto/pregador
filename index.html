@@ -2263,8 +2263,8 @@ $('#head').addEventListener('click',e=>{ if(e.target.closest('[data-bb-base]'))b
 
 /* ================= Páginas dentro do app (Início, Como usar, ...) ================= */
 const PAGES={inicio:'inicio.html',ajuda:'ajuda.html',privacidade:'privacidade.html',novidades:'novidades.html'};
-function route(){
-  const [p,anchor]=decodeURIComponent(location.hash.slice(1)).split('/');
+function route(force){
+  const [p,anchor]=(typeof force==='string'?force:decodeURIComponent(location.hash.slice(1))).split('/');
   const on=!!PAGES[p];
   document.body.classList.toggle('page-open',on); $('#pageView').hidden=!on;
   $$('.sb-nav a').forEach(a=>a.classList.toggle('on',on?a.dataset.page===p:a.id==='navDocs'));
@@ -2273,15 +2273,16 @@ function route(){
   if(fr.dataset.url!==url){ fr.dataset.url=url; fr.src=url; }
   document.body.classList.remove('side-open'); window.scrollTo(0,0);
 }
-function hidePage(){ if(!document.body.classList.contains('page-open'))return; history.pushState(null,'',location.pathname+location.search); route(); }
+function hidePage(){ if(!document.body.classList.contains('page-open'))return; try{history.pushState(null,'',location.pathname+location.search);}catch(_){} route(''); }
 window.salHidePage=hidePage;
-window.addEventListener('hashchange',route);
+window.addEventListener('hashchange',()=>route());
 $('#pvBack').onclick=hidePage;
 $('#docList').addEventListener('click',e=>{ if(e.target.closest('[data-doc]'))hidePage(); });
 $('#newDoc').addEventListener('click',hidePage);
 $('#bibleBtn').addEventListener('click',hidePage);
-try{ if(FIRST_RUN&&!location.hash&&!localStorage.getItem('sal-inicio-visto'))history.replaceState(null,'','#inicio'); localStorage.setItem('sal-inicio-visto','1'); }catch(_){}
-route();
+let firstPage=null;
+try{ if(FIRST_RUN&&!location.hash&&!localStorage.getItem('sal-inicio-visto')){ firstPage='inicio'; try{history.replaceState(null,'','#inicio');}catch(_){} } localStorage.setItem('sal-inicio-visto','1'); }catch(_){}
+route(firstPage||undefined);
 
 /* ================= Aplicativo (PWA) ================= */
 const APP_VERSION='1.12'; $('#appVer').textContent=APP_VERSION;
