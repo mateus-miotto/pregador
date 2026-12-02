@@ -518,6 +518,10 @@ body.bible-open .panel{display:none}
   .fmtbar,.readbar{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-left:-2px;margin-right:-2px}
   .fmtbar::-webkit-scrollbar,.readbar::-webkit-scrollbar{display:none}
   .fmtbar button,.readbar button,.readbar label{flex:none}
+  .fmtbar .fl{display:none}
+  .fmtbar{gap:0;justify-content:space-between;padding:4px 6px}
+  .fmtbar button{padding:6px 7px;min-width:34px;font-size:16px}
+  .fmtbar .div{margin:0 2px}
   .side{top:var(--top-h,52px)}
 }
 
@@ -659,11 +663,11 @@ body.bible-open .panel{display:none}
       <button data-cmd="italic" title="Itálico (Ctrl+I)"><i>I</i></button>
       <button data-cmd="underline" title="Sublinhado (Ctrl+U)"><u>S</u></button>
       <span class="div"></span>
-      <button data-cmd="hilite" title="Marca-texto dourado"><span class="hl-sw"></span> Destacar</button>
+      <button data-cmd="hilite" title="Marca-texto dourado"><span class="hl-sw"></span><span class="fl"> Destacar</span></button>
       <button data-cmd="black" title="Texto em preto"><span style="color:#000;font-weight:700">A</span></button>
       <button data-cmd="red" title="Texto em vermelho"><span style="color:#b3261e;font-weight:700">A</span></button>
-      <button data-cmd="insertUnorderedList" title="Lista com marcadores">• Lista</button>
-      <button data-cmd="removeFormat" title="Limpar formatação">⌫ Limpar</button>
+      <button data-cmd="insertUnorderedList" title="Lista com marcadores">•<span class="fl"> Lista</span></button>
+      <button data-cmd="removeFormat" title="Limpar formatação">⌫<span class="fl"> Limpar</span></button>
       <span class="hint">Selecione um trecho e escolha a formatação</span>
     </div>
     <div class="readbar" id="readbar" hidden>
@@ -2267,7 +2271,7 @@ $('#bbAddDoc').onclick=bbAddToDoc; $('#bbAddTask').onclick=bbAddTask; $('#bbFav'
 $('#head').addEventListener('click',e=>{ if(e.target.closest('[data-bb-base]'))bibleOpen(cur().base); });
 
 /* ================= Páginas dentro do app (Início, Como usar, ...) ================= */
-const APP_VERSION='1.15';
+const APP_VERSION='1.16';
 const PAGES={inicio:'inicio.html',ajuda:'ajuda.html',privacidade:'privacidade.html',novidades:'novidades.html'};
 function route(force){
   const [p,anchor]=(typeof force==='string'?force:decodeURIComponent(location.hash.slice(1))).split('/');
