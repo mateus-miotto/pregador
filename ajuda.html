@@ -44,7 +44,8 @@ th{font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted
 footer{text-align:center;color:var(--muted);font-size:13px;margin-top:40px;font-weight:300}
 footer a{color:var(--muted)}
 main a{color:var(--gold-deep)}
-@media (max-width:860px){.wrap{grid-template-columns:1fr;padding:14px 12px 40px}nav{position:static;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px}main{padding:24px 18px 32px}h1{font-size:28px}header .t{font-size:16px}}
+@media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);padding:14px 12px 40px}nav{position:static;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px}main{padding:24px 18px 32px}h1{font-size:28px}header .t{font-size:16px}th,td{padding:8px 6px}table{font-size:14.5px}td{overflow-wrap:anywhere}}
+@media (max-width:380px){td.nw,.nw td:first-child{white-space:normal}}
 .embed header{display:none}.embed .wrap{padding-top:16px}.embed nav{top:12px}.embed .back{display:none}
 </style>
 <script src="embed.js"></script>
@@ -62,7 +63,6 @@ main a{color:var(--gold-deep)}
     <a href="#comecar">Começando</a>
     <a href="#esboco">Montando o esboço</a>
     <a href="#formatar">Formatação</a>
-    <a href="#biblia">Bíblia</a>
     <a href="#pulpito">Modo Púlpito</a>
     <a href="#tempo">Tempo da ministração</a>
     <a href="#biblia">Bíblia</a>
@@ -126,20 +126,6 @@ main a{color:var(--gold-deep)}
     </table>
     <p>Texto colado de sites ou do Word entra sem a formatação original, para não bagunçar o esboço.</p>
 
-    <h2 id="biblia">Bíblia</h2>
-    <p>O botão <b>📖 Bíblia</b>, na barra de cima, abre a Bíblia ao lado do esboço no computador, ou em tela cheia no celular. A tradução incluída é a <b>Bíblia Livre (BLIVRE)</b>, de uso livre.</p>
-    <ul>
-      <li><b>Navegar:</b> escolha livro e capítulo, use ‹ › para passar de capítulo, ou digite no campo <b>Ir para…</b> (ex.: <code>Tg 1:5-8</code>, <code>Sl 23</code>, <code>1 Jo 4:8</code>, <code>Jó 1:1</code>).</li>
-      <li><b>Selecionar:</b> toque nos versículos. No computador, segure <kbd>Shift</kbd> e clique no último para marcar o trecho todo.</li>
-      <li><b>➕ Ao esboço:</b> cria um bloco Versículo com o texto e a referência, logo abaixo do bloco onde você estava escrevendo. No campo <b>Esboço</b>, escolha outro esboço se quiser.</li>
-      <li><b>☑ Pendência:</b> cria "Estudar …" na lista de pendências do esboço.</li>
-      <li><b>⭐ Favoritar:</b> guarda a passagem na aba <b>Favoritos</b>, salva no Drive junto com os esboços.</li>
-      <li><b>📋 Copiar</b> copia o texto com a referência. <b>NVI ↗</b> abre a mesma passagem na NVI do YouVersion, para comparar ou copiar.</li>
-      <li><b>Buscar:</b> procura palavras na Bíblia inteira, sem diferenciar acentos.</li>
-      <li>Os botões <b>📖</b> ao lado do <b>Texto-base</b> e da referência de cada bloco Versículo abrem a passagem direto no painel.</li>
-    </ul>
-    <p>Cada livro aberto fica guardado no aparelho e funciona sem internet. A busca precisa carregar a Bíblia inteira uma vez.</p>
-
     <h2 id="pulpito">Modo Púlpito</h2>
     <p>Clique em <b>Púlpito</b>, ao lado de Editar, para ver uma versão limpa, pronta para pregar:</p>
     <ul>
@@ -164,7 +150,12 @@ main a{color:var(--gold-deep)}
     <p>Se você tem um tempo definido, por exemplo 40 min, preencha <b>Tempo planejado</b>. A página avisa se o esboço está acima ou abaixo desse tempo. No painel <b>Estrutura</b>, cada seção mostra quantos minutos cabem para ela (ex.: <i>Ponto 1 ~12 min</i>), dividindo o tempo planejado pelo peso de cada parte.</p>
 
     <h2 id="biblia">Bíblia</h2>
-    <p>O botão <b>📖 Bíblia</b>, na barra de cima, abre a Bíblia ao lado do esboço. No computador ela ocupa a coluna da direita; no celular, abre em tela cheia. A tradução disponível é a <b>Bíblia Livre (BLIVRE)</b>, de uso livre.</p>
+    <p>O botão <b>📖 Bíblia</b>, na barra de cima, abre a Bíblia ao lado do esboço. No computador ela ocupa a coluna da direita; no celular, abre em tela cheia. Escolha a tradução no topo do painel:</p>
+    <ul>
+      <li><b>Bíblia Livre (BLIVRE)</b>: já vem no app e funciona sem internet.</li>
+      <li><b>Bíblia Livre Para Todos (BLT)</b>: precisa de internet, mas pode ser baixada com <b>⬇ Baixar versão</b> para usar sem internet.</li>
+      <li><b>NVI, Nova Bíblia Viva e O Livro</b>: vêm do YouVersion e funcionam só com internet. A licença não permite guardar o texto no aparelho, por isso a busca não funciona nelas.</li>
+    </ul>
     <h3>Navegar</h3>
     <ul>
       <li>Escolha o livro e o capítulo, ou use <b>‹ ›</b> para passar de capítulo.</li>
@@ -175,7 +166,7 @@ main a{color:var(--gold-deep)}
     <p>Toque nos versículos para selecionar. No computador, para marcar um trecho, clique no primeiro e, segurando <kbd>Shift</kbd>, clique no último. Depois escolha:</p>
     <table class="nw">
       <tr><th>Botão</th><th>O que faz</th></tr>
-      <tr><td>➕ Ao esboço</td><td>Cria um bloco Versículo com o texto, a referência e a sigla BLIVRE, logo abaixo do bloco em que você estava escrevendo. Em <b>Esboço:</b> você pode mandar para outro esboço.</td></tr>
+      <tr><td>➕ Ao esboço</td><td>Cria um bloco Versículo com o texto, a referência e a sigla da tradução, logo abaixo do bloco em que você estava escrevendo. Em <b>Esboço:</b> você pode mandar para outro esboço.</td></tr>
       <tr><td>☑ Pendência</td><td>Cria a pendência "Estudar …" no esboço escolhido.</td></tr>
       <tr><td>⭐</td><td>Guarda nos <b>Favoritos</b>, que ficam salvos no Drive e aparecem em todos os aparelhos.</td></tr>
       <tr><td>📋</td><td>Copia o texto com a referência.</td></tr>
