@@ -2262,6 +2262,7 @@ $('#bbAddDoc').onclick=bbAddToDoc; $('#bbAddTask').onclick=bbAddTask; $('#bbFav'
 $('#head').addEventListener('click',e=>{ if(e.target.closest('[data-bb-base]'))bibleOpen(cur().base); });
 
 /* ================= Páginas dentro do app (Início, Como usar, ...) ================= */
+const APP_VERSION='1.14';
 const PAGES={inicio:'inicio.html',ajuda:'ajuda.html',privacidade:'privacidade.html',novidades:'novidades.html'};
 function route(force){
   const [p,anchor]=(typeof force==='string'?force:decodeURIComponent(location.hash.slice(1))).split('/');
@@ -2269,7 +2270,7 @@ function route(force){
   document.body.classList.toggle('page-open',on); $('#pageView').hidden=!on;
   $$('.sb-nav a').forEach(a=>a.classList.toggle('on',on?a.dataset.page===p:a.id==='navDocs'));
   if(!on)return;
-  const fr=$('#pageFrame'), url=PAGES[p]+(anchor?'#'+anchor:'');
+  const fr=$('#pageFrame'), url=PAGES[p]+'?v='+APP_VERSION+(anchor?'#'+anchor:'');
   if(fr.dataset.url!==url){ fr.dataset.url=url; fr.src=url; }
   document.body.classList.remove('side-open'); window.scrollTo(0,0);
 }
@@ -2285,7 +2286,7 @@ try{ if(FIRST_RUN&&!location.hash&&!localStorage.getItem('sal-inicio-visto')){ f
 route(firstPage||undefined);
 
 /* ================= Aplicativo (PWA) ================= */
-const APP_VERSION='1.13'; $('#appVer').textContent=APP_VERSION;
+$('#appVer').textContent=APP_VERSION;
 // Funcionamento sem internet e aviso de nova versão
 let swUpdating=false;
 if('serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname))){
